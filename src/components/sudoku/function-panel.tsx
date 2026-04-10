@@ -19,6 +19,8 @@ export default function FunctionPanel() {
     clearGrid,
     undo,
     message,
+    computing,
+    computingMessage,
     setShowPreferences,
     setShowLoadDialog,
     setShowSaveDialog,
@@ -28,19 +30,22 @@ export default function FunctionPanel() {
   return (
     <div className="function-panel">
       {/* Message */}
-      <div className="response-message">{message}</div>
+      <div className="response-message">
+        {computing && <span className="computing-spinner" />}
+        {computing ? computingMessage : message}
+      </div>
 
       {/* Solve Group */}
       <div className="function-group">
         <div className="function-group-title">Solve</div>
         <div className="function-buttons-grid">
-          <button className="function-button" onClick={solveSingleCell}>
+          <button className="function-button" onClick={solveSingleCell} disabled={computing}>
             Solve Cell
           </button>
-          <button className="function-button" onClick={solvePuzzle}>
+          <button className="function-button" onClick={solvePuzzle} disabled={computing}>
             Solve
           </button>
-          <button className="function-button full-width" onClick={solvePartial}>
+          <button className="function-button full-width" onClick={solvePartial} disabled={computing}>
             Solve Partially
           </button>
         </div>
@@ -50,13 +55,13 @@ export default function FunctionPanel() {
       <div className="function-group">
         <div className="function-group-title">Help</div>
         <div className="function-buttons-grid">
-          <button className="function-button" onClick={checkPuzzle}>
+          <button className="function-button" onClick={checkPuzzle} disabled={computing}>
             Check
           </button>
-          <button className="function-button" onClick={rateDifficultyAction}>
+          <button className="function-button" onClick={rateDifficultyAction} disabled={computing}>
             Rate Difficulty
           </button>
-          <button className="function-button full-width" onClick={() => getHint()}>
+          <button className="function-button full-width" onClick={() => getHint()} disabled={computing}>
             Hint
           </button>
         </div>
@@ -66,7 +71,7 @@ export default function FunctionPanel() {
       <div className="function-group">
         <div className="function-group-title">Candidates</div>
         <div className="function-buttons-grid">
-          <button className="function-button" onClick={genCands}>
+          <button className="function-button" onClick={genCands} disabled={computing}>
             Generate
           </button>
           <button className="function-button" onClick={removeCandidates}>

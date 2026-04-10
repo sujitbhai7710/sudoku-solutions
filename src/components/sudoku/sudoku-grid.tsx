@@ -13,6 +13,7 @@ export default function SudokuGrid() {
     hintCells,
     hintUnitCells,
     difficultyRatings,
+    computing,
     setSelectedCell,
     setCellValue,
     clearCell,
@@ -145,7 +146,7 @@ export default function SudokuGrid() {
   };
 
   return (
-    <div ref={gridRef} tabIndex={0} className="outline-none">
+    <div ref={gridRef} tabIndex={0} className={`outline-none ${computing ? 'pointer-events-none opacity-60' : ''}`}>
       {/* Column labels */}
       <div className="flex" style={{ marginLeft: '26px' }}>
         {Array.from({ length: 9 }, (_, i) => (

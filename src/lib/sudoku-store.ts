@@ -11,15 +11,8 @@ import {
   cloneGrid,
   parseGridString,
   gridToString,
-  generateCandidates,
-  solveWithBacktracking,
-  validateGrid,
-  findHint,
-  applyHint,
-  solvePartially,
-  rateDifficulty,
-  solveCell as solveCellFn,
 } from './sudoku-solver';
+import * as workerBridge from './sudoku-worker-bridge';
 
 interface UndoState {
   grid: Grid;
@@ -40,6 +33,8 @@ interface SudokuState {
   showLoadDialog: boolean;
   showSaveDialog: boolean;
   showSeedDialog: boolean;
+  computing: boolean;
+  computingMessage: string;
 
   // Actions
   setSelectedCell: (row: number, col: number) => void;
@@ -106,6 +101,8 @@ export const useSudokuStore = create<SudokuState>((set, get) => ({
   hintUnitCells: new Set<string>(),
   difficultyRatings: new Map(),
   preferences: DEFAULT_PREFERENCES,
+  computing: false,
+  computingMessage: '',
   message: 'Welcome to Sudoku Solver. Enter a puzzle or load a sample.',
   undoStack: [],
   showPreferences: false,
@@ -194,88 +191,91 @@ export const useSudokuStore = create<SudokuState>((set, get) => ({
 
   solvePuzzle: () => {
     const { grid } = get();
-    const solutions = solveWithBacktracking(grid, 1);
-    if (solutions.length === 0) {
-      set({ message: 'No solution found. Puzzle may be invalid.' });
-      return;
-    }
+    set({ computing: true, computingMessage: 'Solving puzzle...' });
     pushUndo(get(), 'Solve puzzle');
-    set({ grid: solutions[0], message: 'Puzzle solved!', hintCells: new Set(), hintUnitCells: new Set(), difficultyRatings: new Map() });
+    workerBridge.solveAsync(grid)
+      .then(res => {
+        if ('error' in res) {
+          set({ message: res.error, computing: false });
+        } else {
+          set({ grid: res.grid, message: 'Puzzle solved!', computing: false, hintCells: new Set(), hintUnitCells: new Set(), difficultyRatings: new Map() });
+        }
+      })
+      .catch(() => set({ message: 'Solver error.', computing: false }));
   },
 
   solveSingleCell: () => {
     const { selectedCell, grid } = get();
-    if (!selectedCell) {
-      set({ message: 'Please select a cell first.' });
-      return;
-    }
-    if (grid[selectedCell.row][selectedCell.col].isGiven) {
-      set({ message: 'This cell is a given value.' });
-      return;
-    }
-    if (grid[selectedCell.row][selectedCell.col].value !== 0) {
-      set({ message: 'This cell already has a value.' });
-      return;
-    }
-    const result = solveCellFn(grid, selectedCell.row, selectedCell.col);
-    if (result.value) {
-      const newGrid = cloneGrid(grid);
-      newGrid[selectedCell.row][selectedCell.col].value = result.value as SudokuCell['value'];
-      newGrid[selectedCell.row][selectedCell.col].candidates = new Set<number>();
-      pushUndo(get(), 'Solve cell');
-      const hintCells = new Set<string>();
-      hintCells.add(`${selectedCell.row},${selectedCell.col}`);
-      set({ grid: newGrid, message: result.message, hintCells, hintUnitCells: new Set() });
-    } else {
-      set({ message: result.message });
-    }
+    if (!selectedCell) { set({ message: 'Please select a cell first.' }); return; }
+    if (grid[selectedCell.row][selectedCell.col].isGiven) { set({ message: 'This cell is a given value.' }); return; }
+    if (grid[selectedCell.row][selectedCell.col].value !== 0) { set({ message: 'This cell already has a value.' }); return; }
+    set({ computing: true, computingMessage: 'Solving cell...' });
+    pushUndo(get(), 'Solve cell');
+    workerBridge.solveCellAsync(grid, selectedCell.row, selectedCell.col)
+      .then(result => {
+        if (result.value) {
+          const newGrid = cloneGrid(get().grid);
+          newGrid[selectedCell.row][selectedCell.col].value = result.value as SudokuCell['value'];
+          newGrid[selectedCell.row][selectedCell.col].candidates = new Set<number>();
+          const hintCells = new Set<string>();
+          hintCells.add(`${selectedCell.row},${selectedCell.col}`);
+          set({ grid: newGrid, message: result.message, hintCells, hintUnitCells: new Set(), computing: false });
+        } else {
+          set({ message: result.message, computing: false });
+        }
+      })
+      .catch(() => set({ message: 'Solver error.', computing: false }));
   },
 
   solvePartial: () => {
     const { grid, preferences } = get();
-    const result = solvePartially(grid, preferences);
+    set({ computing: true, computingMessage: 'Solving partially...' });
     pushUndo(get(), 'Solve partially');
-    set({ grid: result.grid, message: result.message, hintCells: new Set(), hintUnitCells: new Set(), difficultyRatings: new Map() });
+    workerBridge.solvePartialAsync(grid, preferences)
+      .then(result => {
+        set({ grid: result.grid, message: result.message, computing: false, hintCells: new Set(), hintUnitCells: new Set(), difficultyRatings: new Map() });
+      })
+      .catch(() => set({ message: 'Solver error.', computing: false }));
   },
 
   checkPuzzle: () => {
     const { grid } = get();
-    const result = validateGrid(grid);
-    set({ message: result.message });
-    return result.message;
+    set({ computing: true, computingMessage: 'Checking puzzle...' });
+    workerBridge.validateAsync(grid)
+      .then(result => {
+        set({ message: result.message, computing: false });
+      })
+      .catch(() => set({ message: 'Validation error.', computing: false }));
   },
 
   getHint: () => {
     const { grid, preferences } = get();
-    const hint = findHint(grid, preferences);
-    if (hint) {
-      const hintCells = new Set<string>();
-      const hintUnitCells = new Set<string>();
-      if (hint.solvedCell) {
-        hintCells.add(`${hint.solvedCell.row},${hint.solvedCell.col}`);
-      }
-      if (hint.eliminatedCandidates) {
-        for (const { row, col } of hint.eliminatedCandidates) {
-          hintCells.add(`${row},${col}`);
+    set({ computing: true, computingMessage: 'Finding hint...' });
+    workerBridge.findHintAsync(grid, preferences)
+      .then(hint => {
+        if ('error' in hint) {
+          set({ message: 'No hint available. Try generating candidates first.', computing: false });
+          return;
         }
-      }
-      if (hint.unitCells) {
-        for (const { row, col } of hint.unitCells) {
-          hintUnitCells.add(`${row},${col}`);
-        }
-      }
-      set({ hintCells, hintUnitCells, message: hint.message });
-      return hint;
-    }
-    set({ message: 'No hint available. Try generating candidates first.' });
-    return null;
+        const hintCells = new Set<string>();
+        const hintUnitCells = new Set<string>();
+        if (hint.solvedCell) hintCells.add(`${hint.solvedCell.row},${hint.solvedCell.col}`);
+        if (hint.eliminatedCandidates) for (const { row, col } of hint.eliminatedCandidates) hintCells.add(`${row},${col}`);
+        if (hint.unitCells) for (const { row, col } of hint.unitCells) hintUnitCells.add(`${row},${col}`);
+        set({ hintCells, hintUnitCells, message: hint.message, computing: false });
+      })
+      .catch(() => set({ message: 'Hint error.', computing: false }));
   },
 
   generateCandidates: () => {
     const { grid } = get();
-    const newGrid = generateCandidates(grid);
+    set({ computing: true, computingMessage: 'Generating candidates...' });
     pushUndo(get(), 'Generate candidates');
-    set({ grid: newGrid, message: 'Candidates generated.', hintCells: new Set(), hintUnitCells: new Set(), difficultyRatings: new Map() });
+    workerBridge.generateCandidatesAsync(grid)
+      .then(newGrid => {
+        set({ grid: newGrid, message: 'Candidates generated.', computing: false, hintCells: new Set(), hintUnitCells: new Set(), difficultyRatings: new Map() });
+      })
+      .catch(() => set({ message: 'Error generating candidates.', computing: false }));
   },
 
   removeCandidates: () => {
@@ -294,12 +294,14 @@ export const useSudokuStore = create<SudokuState>((set, get) => ({
 
   rateDifficultyAction: () => {
     const { grid } = get();
-    const ratings = rateDifficulty(grid);
-    const map = new Map<string, { difficulty: string; technique: string }>();
-    for (const r of ratings) {
-      map.set(`${r.row},${r.col}`, { difficulty: r.difficulty, technique: r.technique });
-    }
-    set({ difficultyRatings: map, message: `Rated ${ratings.length} cells. Colors: Simple=green, Easy=yellow, Medium=orange, Hard=red.` });
+    set({ computing: true, computingMessage: 'Rating difficulty...' });
+    workerBridge.rateDifficultyAsync(grid)
+      .then(ratings => {
+        const map = new Map<string, { difficulty: string; technique: string }>();
+        for (const r of ratings) map.set(`${r.row},${r.col}`, { difficulty: r.difficulty, technique: r.technique });
+        set({ difficultyRatings: map, message: `Rated ${ratings.length} cells. Colors: Simple=green, Easy=yellow, Medium=orange, Hard=red.`, computing: false });
+      })
+      .catch(() => set({ message: 'Error rating difficulty.', computing: false }));
   },
 
   clearGrid: () => {
