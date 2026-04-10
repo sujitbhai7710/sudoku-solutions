@@ -1,0 +1,2627 @@
+<html lang="en"><head>
+
+
+<title>Sudoku Solutions - Solver And Helper | Play Thousands Of Free
+	Puzzles Online</title>
+<meta name="KEYWORDS" content="SUDOKU SOLVER, SUDOKU TIPS, SUDOKU ONLINE, SUDOKU STRATEGY, FREE SUDOKU">
+<meta name="DESCRIPTION" content="Solves any valid sudoku puzzle. Helps you to improve your solving skills and practice solving
+				strategies. Offers thousands of free graded puzzles.">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta http-equiv="Expires" content="-1">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
+
+<link rel="canonical" href="https://www.sudoku-solutions.com/">
+
+<!-- Google Tag Manager -->
+<script src="https://connect.facebook.net/en_US/bundle/sdk.js/" async="" crossorigin="anonymous"></script><script src="https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202604070101/show_ads_impl_fy2021.js"></script><script type="text/javascript" async="" src="https://ssl.google-analytics.com/ga.js"></script><script id="facebook-jssdk" src="//connect.facebook.net/en_US/sdk.js#xfbml=1&amp;version=v2.0"></script><script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-TBGPCN"></script><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TBGPCN');</script>
+<!-- End Google Tag Manager -->
+
+<meta http-equiv="origin-trial" content="AlK2UR5SkAlj8jjdEc9p3F3xuFYlF6LYjAML3EOqw1g26eCwWPjdmecULvBH5MVPoqKYrOfPhYVL71xAXI1IBQoAAAB8eyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="Amm8/NmvvQfhwCib6I7ZsmUxiSCfOxWxHayJwyU1r3gRIItzr7bNQid6O8ZYaE1GSQTa69WwhPC9flq/oYkRBwsAAACCeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="A9nrunKdU5m96PSN1XsSGr3qOP0lvPFUB2AiAylCDlN5DTl17uDFkpQuHj1AFtgWLxpLaiBZuhrtb2WOu7ofHwEAAACKeyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A93bovR+QVXNx2/38qDbmeYYf1wdte9EO37K9eMq3r+541qo0byhYU899BhPB7Cv9QqD7wIbR1B6OAc9kEfYCA4AAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A1S5fojrAunSDrFbD8OfGmFHdRFZymSM/1ss3G+NEttCLfHkXvlcF6LGLH8Mo5PakLO1sCASXU1/gQf6XGuTBgwAAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXRhZ3NlcnZpY2VzLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><script async="" src="https://fundingchoicesmessages.google.com/i/ca-pub-8052620676607329?href=https%3A%2F%2Fwww.sudoku-solutions.com&amp;ers=2"></script><script async="" src="https://fundingchoicesmessages.google.com/f/AGSKWxUxP1yJJm8XbovSIvgmIufraS_KlP0B2247YDtpcwDa8I9JvtTs9C1M6MR34MN1mgWNTjzpn--_7q0aBPExifqvZFCo4XgPJODXg0zG27gcL2u5FYX7Vb9V2q7ps2pbzHZtneb-8g==?fccs=W1siQUtzUm9sODRWdG1wQVZrMk03THZVSFNhQmtQWjFCR2dESlFMVzRydGRsaXpjeHM0ejFFOVNHNWhxeUdmdmZYX1RpeXRQaklMRnZqdVZOaVdaOXpCYjZ0UGlZSW95VDZFSXJJWXdybGNHazZob24yek9nNGNaUkF1MkN4UG1GQ2lkZUg0SnlBWnhZVVMxN0k2VHBSY0x0YnR0WEVndmd6TjBBPT0iXSxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsWzE3NzU4Mjc0MzQsMzAwMDAwMF0sbnVsbCxudWxsLG51bGwsW251bGwsWzddXSwiaHR0cHM6Ly93d3cuc3Vkb2t1LXNvbHV0aW9ucy5jb20vIixudWxsLFtbOCwiWHo0VGUzVHFmVDgiXSxbOSwiZW4tVVMiXSxbMTgsIltbW251bGwsOTY5XV1dIl0sWzIzLCIxNzc1ODI3Mjk5Il0sWzM1LCIxNzc1ODI3Mjk5Il0sWzE5LCIyIl0sWzE3LCJbMF0iXSxbMjQsIiJdLFsyOSwiZmFsc2UiXV1d"></script><script async="" src="https://fundingchoicesmessages.google.com/f/AGSKWxWnqjpIsVBt8xRv4ZNoZ3MiiKvc-6t-jAxArfvN47AV446zKMzH_9Y85gBi99LJnlaHTnI_WXgXtqbpiv47cYIQJDN0okuH_jGNs7PWcAwRwHhROmkkd9qHpcXBe5zy0874JO9FBg==?fccs=W1siQUtzUm9sODRWdG1wQVZrMk03THZVSFNhQmtQWjFCR2dESlFMVzRydGRsaXpjeHM0ejFFOVNHNWhxeUdmdmZYX1RpeXRQaklMRnZqdVZOaVdaOXpCYjZ0UGlZSW95VDZFSXJJWXdybGNHazZob24yek9nNGNaUkF1MkN4UG1GQ2lkZUg0SnlBWnhZVVMxN0k2VHBSY0x0YnR0WEVndmd6TjBBPT0iXSxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsWzE3NzU4Mjc0MzQsNTIwMDAwMDBdLG51bGwsbnVsbCxudWxsLFtudWxsLFs3LDldLG51bGwsMixudWxsLCJlbiJdLCJodHRwczovL3d3dy5zdWRva3Utc29sdXRpb25zLmNvbS8iLG51bGwsW1s4LCJYejRUZTNUcWZUOCJdLFs5LCJlbi1VUyJdLFsxOCwiW1tbbnVsbCw5NjldXV0iXSxbMjMsIjE3NzU4MjcyOTkiXSxbMzUsIjE3NzU4MjcyOTkiXSxbMTksIjIiXSxbMTcsIlswXSJdLFsyNCwiIl0sWzI5LCJmYWxzZSJdXV0"></script><style></style><style type="text/css" data-fbcssmodules="css:fb.css.base css:fb.css.dialog css:fb.css.iframewidget">.fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}@keyframes fb_transform{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}
+
+.fb_dialog{background:#525252b3;position:absolute;top:-10000px;z-index:10001}.fb_dialog_advanced{border-radius:8px;padding:10px}.fb_dialog_content{background:#fff;color:#373737}.fb_dialog_close_icon{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 0 transparent;cursor:pointer;display:block;height:15px;position:absolute;right:18px;top:17px;width:15px}.fb_dialog_mobile .fb_dialog_close_icon{left:5px;right:auto;top:5px}.fb_dialog_padding{background-color:transparent;position:absolute;width:1px;z-index:-1}.fb_dialog_close_icon:hover{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -15px transparent}.fb_dialog_close_icon:active{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -30px transparent}.fb_dialog_iframe{line-height:0}.fb_dialog_content .dialog_title{background:#6d84b4;border:1px solid #365899;color:#fff;font-size:14px;font-weight:700;margin:0}.fb_dialog_content .dialog_title>span{background:url(https://connect.facebook.net/rsrc.php/v4/yd/r/Cou7n-nqK52.gif) no-repeat 5px 50%;float:left;padding:5px 0 7px 26px}body.fb_hidden{height:100%;left:0;margin:0;overflow:visible;position:absolute;top:-10000px;transform:none;width:100%}.fb_dialog.fb_dialog_mobile.loading{background:url(https://connect.facebook.net/rsrc.php/v4/ya/r/3rhSv5V8j3o.gif) #fff no-repeat 50% 50%;min-height:100%;min-width:100%;overflow:hidden;position:absolute;top:0;z-index:10001}.fb_dialog.fb_dialog_mobile.loading.centered{background:none;height:auto;min-height:initial;min-width:initial;width:auto}.fb_dialog.fb_dialog_mobile.loading.centered #fb_dialog_loader_spinner{width:100%}.fb_dialog.fb_dialog_mobile.loading.centered .fb_dialog_content{background:none}.loading.centered #fb_dialog_loader_close{clear:both;color:#fff;display:block;font-size:18px;padding-top:20px}#fb-root #fb_dialog_ipad_overlay{background:#0006;inset:0;min-height:100%;position:absolute;width:100%;z-index:10000}#fb-root #fb_dialog_ipad_overlay.hidden{display:none}.fb_dialog.fb_dialog_mobile.loading iframe{visibility:hidden}.fb_dialog_mobile .fb_dialog_iframe{position:sticky;top:0}.fb_dialog_content .dialog_header{background:linear-gradient(from(#738aba),to(#2c4987));border-bottom:1px solid;border-color:#043b87;box-shadow:#fff 0 1px 1px -1px inset;color:#fff;font:700 14px Helvetica,sans-serif;text-overflow:ellipsis;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px;vertical-align:middle;white-space:nowrap}.fb_dialog_content .dialog_header table{height:43px;width:100%}.fb_dialog_content .dialog_header td.header_left{font-size:12px;padding-left:5px;vertical-align:middle;width:60px}.fb_dialog_content .dialog_header td.header_right{font-size:12px;padding-right:5px;vertical-align:middle;width:60px}.fb_dialog_content .touchable_button{background:linear-gradient(from(#4267B2),to(#2a4887));background-clip:padding-box;border:1px solid #29487d;border-radius:3px;display:inline-block;line-height:18px;margin-top:3px;max-width:85px;padding:4px 12px;position:relative}.fb_dialog_content .dialog_header .touchable_button input{background:none;border:none;color:#fff;font:700 12px Helvetica,sans-serif;margin:2px -12px;padding:2px 6px 3px;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px}.fb_dialog_content .dialog_header .header_center{color:#fff;font-size:16px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle}.fb_dialog_content .dialog_content{background:url(https://connect.facebook.net/rsrc.php/v4/y9/r/jKEcVPZFk-2.gif) no-repeat 50% 50%;border:1px solid #4A4A4A;border-bottom:0;border-top:0;height:150px}.fb_dialog_content .dialog_footer{background:#f5f6f7;border:1px solid #4A4A4A;border-top-color:#ccc;height:40px}#fb_dialog_loader_close{float:left}.fb_dialog.fb_dialog_mobile .fb_dialog_close_icon{visibility:hidden}#fb_dialog_loader_spinner{animation:rotateSpinner 1.2s linear infinite;background-color:transparent;background-image:url(https://connect.facebook.net/rsrc.php/v4/y2/r/onuUJj0tCqE.png);background-position:50% 50%;background-repeat:no-repeat;height:24px;width:24px}@keyframes rotateSpinner{0%{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.fb_iframe_widget{display:inline-block;position:relative}.fb_iframe_widget span{display:inline-block;position:relative;text-align:justify}.fb_iframe_widget iframe{position:absolute}.fb_iframe_widget_fluid_desktop,.fb_iframe_widget_fluid_desktop span,.fb_iframe_widget_fluid_desktop iframe{max-width:100%}.fb_iframe_widget_fluid_desktop iframe{min-width:220px;position:relative}.fb_iframe_widget_lift{z-index:1}.fb_iframe_widget_fluid{display:inline}.fb_iframe_widget_fluid span{width:100%}
+</style><script async="" src="https://fundingchoicesmessages.google.com/f/AGSKWxXn0J2uJU0zW31xdhqI6M5MksUCFSuc0v-dfWmwSyijJ-FkJtGvftaOLVVvJ5OYlHq34sM0SV9ar2akzWWY45kyibXrvV4BGM2DFCRGCZKzVgI2iDl7PdWvcSgCza5YCqm6cTgRDQ==?fccs=W1siQUtzUm9sODRWdG1wQVZrMk03THZVSFNhQmtQWjFCR2dESlFMVzRydGRsaXpjeHM0ejFFOVNHNWhxeUdmdmZYX1RpeXRQaklMRnZqdVZOaVdaOXpCYjZ0UGlZSW95VDZFSXJJWXdybGNHazZob24yek9nNGNaUkF1MkN4UG1GQ2lkZUg0SnlBWnhZVVMxN0k2VHBSY0x0YnR0WEVndmd6TjBBPT0iXSxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsWzE3NzU4Mjc0MzQsNzU5MDAwMDAwXSxudWxsLG51bGwsbnVsbCxbbnVsbCxbNyw5LDZdLG51bGwsMixudWxsLCJlbiIsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLDFdLCJodHRwczovL3d3dy5zdWRva3Utc29sdXRpb25zLmNvbS8iLG51bGwsW1s4LCJYejRUZTNUcWZUOCJdLFs5LCJlbi1VUyJdLFsxOCwiW1tbbnVsbCw5NjldXV0iXSxbMjMsIjE3NzU4MjcyOTkiXSxbMzUsIjE3NzU4MjcyOTkiXSxbMTksIjIiXSxbMTcsIlswXSJdLFsyNCwiIl0sWzI5LCJmYWxzZSJdXV0"></script></head>
+<body><div role="dialog" aria-live="polite" aria-label="cookieconsent" aria-describedby="cookieconsent:desc" class="cc-window cc-floating cc-type-info cc-theme-classic cc-bottom cc-left cc-color-override-688238583 " style=""><!--googleoff: all--><span id="cookieconsent:desc" class="cc-message">This website uses cookies to ensure you get the best experience on our website. <a aria-label="learn more about cookies" role="button" tabindex="0" class="cc-link" href="http://cookiesandyou.com" target="_blank">Learn more</a></span><div class="cc-compliance"><a aria-label="dismiss cookie message" role="button" tabindex="0" class="cc-btn cc-dismiss">Got it!</a></div><!--googleon: all--></div>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+
+<link rel="stylesheet" href="https://www.sudoku-solutions.com/src/common/styles/reset.css?version=1.1" type="text/css" media="screen">
+<link rel="stylesheet" href="https://www.sudoku-solutions.com/src/common/styles/basic.css?version=1.1" type="text/css" media="screen">
+
+<link rel="stylesheet" href="https://www.sudoku-solutions.com/3rdparty/tipsy/jquery.tipsy.css" type="text/css">
+
+
+<link rel="stylesheet" href="https://www.sudoku-solutions.com/src/common/styles/sudoku.desktop.grid.css?version=2.5" type="text/css">
+<link rel="stylesheet" href="https://www.sudoku-solutions.com/src/common/styles/sudoku.desktop.css?version=2.9" type="text/css">
+
+	<link rel="stylesheet" href="https://www.sudoku-solutions.com/src/common/styles/compressed/sudoku.all.css?version=1.7" type="text/css">
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+
+	<script src="https://www.sudoku-solutions.com/src/common/javascript/compressed/sudoku.all.min.js?version=1.7"></script>
+
+
+<script src="https://www.sudoku-solutions.com/3rdparty/tipsy/jquery.tipsy.min.js"></script>
+
+<script type="text/javascript">
+
+// Update the client time variable with the current time
+function updateClientTime () {
+    var objClientTime = document.getElementById('CLIENT_TIME');
+	var now =new Date();
+	objClientTime.value=now.toTimeString();
+}
+
+
+// Trigger an update of the client time at 1 second intervals
+setInterval (updateClientTime, 1000);
+
+
+</script>
+
+<noscript>
+	<div style="color: red; font-size: 14pt;">
+		<br /> <br /> <br /> Javascript is disabled in your browser. <br> This website requires Javascript to work properly.<br />
+		<br /> <br />
+	</div>
+</noscript>
+
+<div id="tabletOrientationWarning">This page is best viewed in landscape orientation on your tablet.</div>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+	<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBGPCN" height="0" width="0"
+		style="display: none; visibility: hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div id="fb-root" class=" fb_reset"><div style="position: absolute; top: -10000px; width: 0px; height: 0px;"><div></div></div></div>
+
+<!--  Form -->
+<form id="SUDOKU" method="post" onsubmit="utilPreSubmit()">
+	<input type="hidden" id="SUDOKU_TYPE" value="4"> <input type="hidden" name="VIEWED_HINTS" id="VIEWED_HINTS"><input type="hidden" id="CLIENT_TIME" value="13:24:05 GMT+0000 (Coordinated Universal Time)"> <input type="hidden" name="EVENT" id="EVENT"> <input type="hidden" name="PAGE_CONTENT" id="PAGE_CONTENT">
+</form>
+
+<div class="container" id="container" style="float: left" tabindex="-1">
+
+	<div class="content-box blue-box " style="float: left">
+
+		<!--  Page Header  -->
+		<div id="solverHeader">
+			
+
+<!-- Header -->
+<div id="pageHeader">
+	<!--  Site Menu  -->
+	<div id="pageHeaderLHSContainer">
+		<div class="pageHeaderLHSItem">
+			<a><i id="siteMenuIcon" class="pageHeaderItem fas fa-bars tipsyMarkerClass" aria-hidden="true" title="Site Menu"></i></a>
+		</div>
+		<div id="siteMenuDropDown">
+			<div class="menuItemLarge">
+				<a class="menuItem" href="index.php?section=home">Home</a>
+			</div>
+			<div class="menuItemLarge">
+				<a class="menuItem" href="index.php?section=background">Background</a>
+			</div>
+			<div class="menuItemLarge">
+				<a class="menuItem" href="index.php?section=sudoku9by9">Sudoku Solver</a>
+			</div>
+			<div class="menuGroup menuItemLarge">Solving Techniques &gt;</div>
+			<div class="menuItemSmall">
+				<a class="menuItem" href="index.php?section=solvingNakedSubsets">Naked Subsets</a>
+			</div>
+			<div class="menuItemSmall">
+				<a class="menuItem" href="index.php?section=solvingHiddenSubsets">Hidden Subsets</a>
+			</div>
+			<div class="menuItemSmall">
+				<a class="menuItem" href="index.php?section=solvingInteractions">Interactions</a>
+			</div>
+			<div class="menuItemLarge">
+				<a class="menuItem" href="index.php?section=links">Links</a>
+			</div>
+			<div class="menuItemLarge">
+				<a class="menuItem" href="index.php?section=contact">Contact</a>
+			</div>
+			<div class="menuItemLarge">
+				<a class="menuItem" href="index.php?section=privacy">Privacy Policy</a>
+			</div>
+			<div class="menuItemLarge">
+				<div id="closeSiteMenuItem" class="menuItem">Close Menu</div>
+			</div>
+			<div class="menuItemLarge"></div>
+		</div>
+	</div>
+	<!-- Title -->
+	<div id="pageHeaderTitleContainer">
+		<div id="pageHeaderTitle" class="pageHeaderItem">Sudoku Solver</div>
+	</div>
+	<!-- FeatureIcons  -->
+		<div id="pageHeaderRHSContainer">
+		 
+			<div class="pageHeaderRHSItem">
+				<a><i id="communityIcon" class="pageHeaderItem fas fa-users tipsyMarkerClass" aria-hidden="true" title="Community site"></i></a>
+			</div>
+			<div class="pageHeaderRHSItem" style="text-align:right">
+					<a><i id="commentIcon" class="pageHeaderItem fas fa-comment tipsyMarkerClass" aria-hidden="true" title="Comment"></i></a>
+			</div>
+			<div class="pageHeaderRHSItem" style="text-align:right">
+				<a><i id="preferencesIcon" class="pageHeaderItem fas fa-cog tipsyMarkerClass" aria-hidden="true" title="Preferences"></i></a>
+			</div>
+		 
+	</div>
+	</div>
+<div style="clear: both"></div>
+
+		</div>
+
+				<div style="clear: both"></div>
+		
+		<!-- Grid -->
+		<div style="float: left">
+					<div id="gridRowLabelHeader" class="gridLabel gridRowLabel"></div>
+		<div id="gridColumnLabels">
+			<div class="gridLabel gridColumnLabel border gl">1</div>
+			<div class="gridLabel gridColumnLabel border cl">2</div>
+			<div class="gridLabel gridColumnLabel border cl">3</div>
+			<div class="gridLabel gridColumnLabel border bl">4</div>
+			<div class="gridLabel gridColumnLabel border cl">5</div>
+			<div class="gridLabel gridColumnLabel border cl">6</div>
+			<div class="gridLabel gridColumnLabel border bl">7</div>
+			<div class="gridLabel gridColumnLabel border cl">8</div>
+			<div class="gridLabel gridColumnLabel border cl">9</div>
+		</div>
+		<div style="clear: both;"></div>
+		<div id="gridRowLabels">
+			<div class="gridLabel gridRowLabel border gt">A</div>
+			<div class="gridLabel gridRowLabel border ct">B</div>
+			<div class="gridLabel gridRowLabel border ct">C</div>
+			<div class="gridLabel gridRowLabel border bt">D</div>
+			<div class="gridLabel gridRowLabel border ct">E</div>
+			<div class="gridLabel gridRowLabel border ct">F</div>
+			<div class="gridLabel gridRowLabel border bt">G</div>		
+			<div class="gridLabel gridRowLabel border ct">H</div>		
+			<div class="gridLabel gridRowLabel border ct">I</div>		
+		</div>
+			<div id="grid" data-gridorder="9">
+					<div class="gridCell border    cell" id="C1" tabindex="1" data-row="1" data-column="1" data-box="1" data-neighbour-above-id="73" data-neighbour-below-id="10" data-neighbour-left-id="81" data-neighbour-right-id="2" data-posted="N">
+					<div id="C1_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C1_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C1_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C1_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C1_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C1_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C1_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C1_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C1_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C1_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C1_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  cell" id="C2" tabindex="2" data-row="1" data-column="2" data-box="1" data-neighbour-above-id="74" data-neighbour-below-id="11" data-neighbour-left-id="1" data-neighbour-right-id="3" data-posted="N">
+					<div id="C2_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C2_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C2_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C2_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C2_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C2_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C2_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C2_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C2_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C2_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C2_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  cell" id="C3" tabindex="3" data-row="1" data-column="3" data-box="1" data-neighbour-above-id="75" data-neighbour-below-id="12" data-neighbour-left-id="2" data-neighbour-right-id="4" data-posted="N">
+					<div id="C3_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C3_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C3_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C3_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C3_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C3_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C3_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C3_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C3_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C3_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C3_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  cell" id="C4" tabindex="4" data-row="1" data-column="4" data-box="2" data-neighbour-above-id="76" data-neighbour-below-id="13" data-neighbour-left-id="3" data-neighbour-right-id="5" data-posted="N">
+					<div id="C4_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C4_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C4_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C4_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C4_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C4_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C4_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C4_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C4_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C4_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C4_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  cell" id="C5" tabindex="5" data-row="1" data-column="5" data-box="2" data-neighbour-above-id="77" data-neighbour-below-id="14" data-neighbour-left-id="4" data-neighbour-right-id="6" data-posted="N">
+					<div id="C5_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C5_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C5_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C5_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C5_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C5_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C5_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C5_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C5_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C5_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C5_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  cell" id="C6" tabindex="6" data-row="1" data-column="6" data-box="2" data-neighbour-above-id="78" data-neighbour-below-id="15" data-neighbour-left-id="5" data-neighbour-right-id="7" data-posted="N">
+					<div id="C6_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C6_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C6_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C6_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C6_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C6_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C6_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C6_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C6_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C6_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C6_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  cell" id="C7" tabindex="7" data-row="1" data-column="7" data-box="3" data-neighbour-above-id="79" data-neighbour-below-id="16" data-neighbour-left-id="6" data-neighbour-right-id="8" data-posted="N">
+					<div id="C7_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C7_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C7_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C7_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C7_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C7_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C7_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C7_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C7_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C7_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C7_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  cell" id="C8" tabindex="8" data-row="1" data-column="8" data-box="3" data-neighbour-above-id="80" data-neighbour-below-id="17" data-neighbour-left-id="7" data-neighbour-right-id="9" data-posted="N">
+					<div id="C8_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C8_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C8_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C8_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C8_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C8_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C8_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C8_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C8_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C8_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C8_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  cell" id="C9" tabindex="9" data-row="1" data-column="9" data-box="3" data-neighbour-above-id="81" data-neighbour-below-id="18" data-neighbour-left-id="8" data-neighbour-right-id="10" data-posted="N">
+					<div id="C9_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C9_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C9_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C9_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C9_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C9_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C9_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C9_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C9_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C9_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C9_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+					<div style="clear: both;"></div>
+					<div class="gridCell border    ct  cell" id="C10" tabindex="10" data-row="2" data-column="1" data-box="1" data-neighbour-above-id="1" data-neighbour-below-id="19" data-neighbour-left-id="9" data-neighbour-right-id="11" data-posted="N">
+					<div id="C10_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C10_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C10_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C10_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C10_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C10_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C10_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C10_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C10_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C10_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C10_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C11" tabindex="11" data-row="2" data-column="2" data-box="1" data-neighbour-above-id="2" data-neighbour-below-id="20" data-neighbour-left-id="10" data-neighbour-right-id="12" data-posted="N">
+					<div id="C11_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C11_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C11_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C11_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C11_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C11_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C11_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C11_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C11_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C11_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C11_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C12" tabindex="12" data-row="2" data-column="3" data-box="1" data-neighbour-above-id="3" data-neighbour-below-id="21" data-neighbour-left-id="11" data-neighbour-right-id="13" data-posted="N">
+					<div id="C12_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C12_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C12_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C12_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C12_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C12_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C12_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C12_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C12_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C12_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C12_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C13" tabindex="13" data-row="2" data-column="4" data-box="2" data-neighbour-above-id="4" data-neighbour-below-id="22" data-neighbour-left-id="12" data-neighbour-right-id="14" data-posted="N">
+					<div id="C13_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C13_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C13_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C13_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C13_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C13_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C13_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C13_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C13_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C13_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C13_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C14" tabindex="14" data-row="2" data-column="5" data-box="2" data-neighbour-above-id="5" data-neighbour-below-id="23" data-neighbour-left-id="13" data-neighbour-right-id="15" data-posted="N">
+					<div id="C14_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C14_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C14_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C14_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C14_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C14_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C14_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C14_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C14_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C14_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C14_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C15" tabindex="15" data-row="2" data-column="6" data-box="2" data-neighbour-above-id="6" data-neighbour-below-id="24" data-neighbour-left-id="14" data-neighbour-right-id="16" data-posted="N">
+					<div id="C15_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C15_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C15_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C15_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C15_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C15_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C15_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C15_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C15_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C15_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C15_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C16" tabindex="16" data-row="2" data-column="7" data-box="3" data-neighbour-above-id="7" data-neighbour-below-id="25" data-neighbour-left-id="15" data-neighbour-right-id="17" data-posted="N">
+					<div id="C16_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C16_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C16_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C16_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C16_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C16_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C16_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C16_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C16_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C16_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C16_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C17" tabindex="17" data-row="2" data-column="8" data-box="3" data-neighbour-above-id="8" data-neighbour-below-id="26" data-neighbour-left-id="16" data-neighbour-right-id="18" data-posted="N">
+					<div id="C17_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C17_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C17_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C17_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C17_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C17_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C17_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C17_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C17_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C17_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C17_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C18" tabindex="18" data-row="2" data-column="9" data-box="3" data-neighbour-above-id="9" data-neighbour-below-id="27" data-neighbour-left-id="17" data-neighbour-right-id="19" data-posted="N">
+					<div id="C18_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C18_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C18_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C18_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C18_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C18_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C18_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C18_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C18_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C18_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C18_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+					<div style="clear: both;"></div>
+					<div class="gridCell border    ct  cell" id="C19" tabindex="19" data-row="3" data-column="1" data-box="1" data-neighbour-above-id="10" data-neighbour-below-id="28" data-neighbour-left-id="18" data-neighbour-right-id="20" data-posted="N">
+					<div id="C19_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C19_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C19_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C19_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C19_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C19_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C19_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C19_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C19_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C19_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C19_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C20" tabindex="20" data-row="3" data-column="2" data-box="1" data-neighbour-above-id="11" data-neighbour-below-id="29" data-neighbour-left-id="19" data-neighbour-right-id="21" data-posted="N">
+					<div id="C20_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C20_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C20_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C20_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C20_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C20_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C20_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C20_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C20_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C20_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C20_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C21" tabindex="21" data-row="3" data-column="3" data-box="1" data-neighbour-above-id="12" data-neighbour-below-id="30" data-neighbour-left-id="20" data-neighbour-right-id="22" data-posted="N">
+					<div id="C21_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C21_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C21_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C21_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C21_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C21_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C21_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C21_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C21_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C21_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C21_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C22" tabindex="22" data-row="3" data-column="4" data-box="2" data-neighbour-above-id="13" data-neighbour-below-id="31" data-neighbour-left-id="21" data-neighbour-right-id="23" data-posted="N">
+					<div id="C22_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C22_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C22_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C22_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C22_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C22_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C22_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C22_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C22_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C22_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C22_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C23" tabindex="23" data-row="3" data-column="5" data-box="2" data-neighbour-above-id="14" data-neighbour-below-id="32" data-neighbour-left-id="22" data-neighbour-right-id="24" data-posted="N">
+					<div id="C23_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C23_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C23_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C23_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C23_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C23_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C23_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C23_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C23_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C23_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C23_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C24" tabindex="24" data-row="3" data-column="6" data-box="2" data-neighbour-above-id="15" data-neighbour-below-id="33" data-neighbour-left-id="23" data-neighbour-right-id="25" data-posted="N">
+					<div id="C24_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C24_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C24_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C24_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C24_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C24_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C24_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C24_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C24_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C24_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C24_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C25" tabindex="25" data-row="3" data-column="7" data-box="3" data-neighbour-above-id="16" data-neighbour-below-id="34" data-neighbour-left-id="24" data-neighbour-right-id="26" data-posted="N">
+					<div id="C25_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C25_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C25_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C25_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C25_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C25_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C25_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C25_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C25_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C25_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C25_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C26" tabindex="26" data-row="3" data-column="8" data-box="3" data-neighbour-above-id="17" data-neighbour-below-id="35" data-neighbour-left-id="25" data-neighbour-right-id="27" data-posted="N">
+					<div id="C26_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C26_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C26_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C26_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C26_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C26_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C26_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C26_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C26_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C26_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C26_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C27" tabindex="27" data-row="3" data-column="9" data-box="3" data-neighbour-above-id="18" data-neighbour-below-id="36" data-neighbour-left-id="26" data-neighbour-right-id="28" data-posted="N">
+					<div id="C27_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C27_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C27_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C27_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C27_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C27_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C27_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C27_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C27_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C27_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C27_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+					<div style="clear: both;"></div>
+					<div class="gridCell border    bt  cell" id="C28" tabindex="28" data-row="4" data-column="1" data-box="4" data-neighbour-above-id="19" data-neighbour-below-id="37" data-neighbour-left-id="27" data-neighbour-right-id="29" data-posted="N">
+					<div id="C28_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C28_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C28_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C28_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C28_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C28_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C28_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C28_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C28_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C28_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C28_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C29" tabindex="29" data-row="4" data-column="2" data-box="4" data-neighbour-above-id="20" data-neighbour-below-id="38" data-neighbour-left-id="28" data-neighbour-right-id="30" data-posted="N">
+					<div id="C29_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C29_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C29_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C29_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C29_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C29_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C29_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C29_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C29_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C29_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C29_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C30" tabindex="30" data-row="4" data-column="3" data-box="4" data-neighbour-above-id="21" data-neighbour-below-id="39" data-neighbour-left-id="29" data-neighbour-right-id="31" data-posted="N">
+					<div id="C30_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C30_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C30_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C30_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C30_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C30_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C30_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C30_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C30_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C30_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C30_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  bt  cell" id="C31" tabindex="31" data-row="4" data-column="4" data-box="5" data-neighbour-above-id="22" data-neighbour-below-id="40" data-neighbour-left-id="30" data-neighbour-right-id="32" data-posted="N">
+					<div id="C31_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C31_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C31_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C31_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C31_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C31_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C31_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C31_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C31_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C31_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C31_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C32" tabindex="32" data-row="4" data-column="5" data-box="5" data-neighbour-above-id="23" data-neighbour-below-id="41" data-neighbour-left-id="31" data-neighbour-right-id="33" data-posted="N">
+					<div id="C32_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C32_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C32_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C32_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C32_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C32_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C32_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C32_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C32_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C32_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C32_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C33" tabindex="33" data-row="4" data-column="6" data-box="5" data-neighbour-above-id="24" data-neighbour-below-id="42" data-neighbour-left-id="32" data-neighbour-right-id="34" data-posted="N">
+					<div id="C33_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C33_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C33_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C33_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C33_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C33_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C33_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C33_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C33_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C33_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C33_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  bt  cell" id="C34" tabindex="34" data-row="4" data-column="7" data-box="6" data-neighbour-above-id="25" data-neighbour-below-id="43" data-neighbour-left-id="33" data-neighbour-right-id="35" data-posted="N">
+					<div id="C34_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C34_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C34_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C34_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C34_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C34_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C34_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C34_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C34_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C34_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C34_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C35" tabindex="35" data-row="4" data-column="8" data-box="6" data-neighbour-above-id="26" data-neighbour-below-id="44" data-neighbour-left-id="34" data-neighbour-right-id="36" data-posted="N">
+					<div id="C35_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C35_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C35_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C35_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C35_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C35_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C35_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C35_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C35_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C35_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C35_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C36" tabindex="36" data-row="4" data-column="9" data-box="6" data-neighbour-above-id="27" data-neighbour-below-id="45" data-neighbour-left-id="35" data-neighbour-right-id="37" data-posted="N">
+					<div id="C36_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C36_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C36_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C36_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C36_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C36_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C36_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C36_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C36_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C36_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C36_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+					<div style="clear: both;"></div>
+					<div class="gridCell border    ct  cell" id="C37" tabindex="37" data-row="5" data-column="1" data-box="4" data-neighbour-above-id="28" data-neighbour-below-id="46" data-neighbour-left-id="36" data-neighbour-right-id="38" data-posted="N">
+					<div id="C37_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C37_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C37_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C37_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C37_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C37_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C37_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C37_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C37_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C37_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C37_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C38" tabindex="38" data-row="5" data-column="2" data-box="4" data-neighbour-above-id="29" data-neighbour-below-id="47" data-neighbour-left-id="37" data-neighbour-right-id="39" data-posted="N">
+					<div id="C38_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C38_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C38_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C38_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C38_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C38_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C38_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C38_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C38_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C38_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C38_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C39" tabindex="39" data-row="5" data-column="3" data-box="4" data-neighbour-above-id="30" data-neighbour-below-id="48" data-neighbour-left-id="38" data-neighbour-right-id="40" data-posted="N">
+					<div id="C39_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C39_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C39_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C39_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C39_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C39_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C39_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C39_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C39_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C39_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C39_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C40" tabindex="40" data-row="5" data-column="4" data-box="5" data-neighbour-above-id="31" data-neighbour-below-id="49" data-neighbour-left-id="39" data-neighbour-right-id="41" data-posted="N">
+					<div id="C40_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C40_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C40_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C40_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C40_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C40_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C40_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C40_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C40_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C40_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C40_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C41" tabindex="41" data-row="5" data-column="5" data-box="5" data-neighbour-above-id="32" data-neighbour-below-id="50" data-neighbour-left-id="40" data-neighbour-right-id="42" data-posted="N">
+					<div id="C41_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C41_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C41_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C41_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C41_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C41_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C41_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C41_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C41_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C41_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C41_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C42" tabindex="42" data-row="5" data-column="6" data-box="5" data-neighbour-above-id="33" data-neighbour-below-id="51" data-neighbour-left-id="41" data-neighbour-right-id="43" data-posted="N">
+					<div id="C42_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C42_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C42_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C42_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C42_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C42_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C42_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C42_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C42_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C42_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C42_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C43" tabindex="43" data-row="5" data-column="7" data-box="6" data-neighbour-above-id="34" data-neighbour-below-id="52" data-neighbour-left-id="42" data-neighbour-right-id="44" data-posted="N">
+					<div id="C43_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C43_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C43_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C43_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C43_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C43_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C43_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C43_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C43_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C43_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C43_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C44" tabindex="44" data-row="5" data-column="8" data-box="6" data-neighbour-above-id="35" data-neighbour-below-id="53" data-neighbour-left-id="43" data-neighbour-right-id="45" data-posted="N">
+					<div id="C44_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C44_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C44_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C44_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C44_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C44_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C44_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C44_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C44_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C44_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C44_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C45" tabindex="45" data-row="5" data-column="9" data-box="6" data-neighbour-above-id="36" data-neighbour-below-id="54" data-neighbour-left-id="44" data-neighbour-right-id="46" data-posted="N">
+					<div id="C45_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C45_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C45_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C45_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C45_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C45_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C45_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C45_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C45_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C45_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C45_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+					<div style="clear: both;"></div>
+					<div class="gridCell border    ct  cell" id="C46" tabindex="46" data-row="6" data-column="1" data-box="4" data-neighbour-above-id="37" data-neighbour-below-id="55" data-neighbour-left-id="45" data-neighbour-right-id="47" data-posted="N">
+					<div id="C46_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C46_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C46_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C46_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C46_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C46_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C46_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C46_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C46_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C46_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C46_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C47" tabindex="47" data-row="6" data-column="2" data-box="4" data-neighbour-above-id="38" data-neighbour-below-id="56" data-neighbour-left-id="46" data-neighbour-right-id="48" data-posted="N">
+					<div id="C47_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C47_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C47_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C47_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C47_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C47_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C47_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C47_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C47_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C47_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C47_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C48" tabindex="48" data-row="6" data-column="3" data-box="4" data-neighbour-above-id="39" data-neighbour-below-id="57" data-neighbour-left-id="47" data-neighbour-right-id="49" data-posted="N">
+					<div id="C48_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C48_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C48_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C48_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C48_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C48_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C48_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C48_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C48_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C48_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C48_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C49" tabindex="49" data-row="6" data-column="4" data-box="5" data-neighbour-above-id="40" data-neighbour-below-id="58" data-neighbour-left-id="48" data-neighbour-right-id="50" data-posted="N">
+					<div id="C49_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C49_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C49_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C49_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C49_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C49_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C49_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C49_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C49_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C49_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C49_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C50" tabindex="50" data-row="6" data-column="5" data-box="5" data-neighbour-above-id="41" data-neighbour-below-id="59" data-neighbour-left-id="49" data-neighbour-right-id="51" data-posted="N">
+					<div id="C50_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C50_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C50_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C50_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C50_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C50_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C50_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C50_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C50_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C50_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C50_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C51" tabindex="51" data-row="6" data-column="6" data-box="5" data-neighbour-above-id="42" data-neighbour-below-id="60" data-neighbour-left-id="50" data-neighbour-right-id="52" data-posted="N">
+					<div id="C51_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C51_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C51_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C51_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C51_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C51_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C51_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C51_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C51_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C51_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C51_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C52" tabindex="52" data-row="6" data-column="7" data-box="6" data-neighbour-above-id="43" data-neighbour-below-id="61" data-neighbour-left-id="51" data-neighbour-right-id="53" data-posted="N">
+					<div id="C52_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C52_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C52_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C52_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C52_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C52_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C52_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C52_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C52_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C52_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C52_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C53" tabindex="53" data-row="6" data-column="8" data-box="6" data-neighbour-above-id="44" data-neighbour-below-id="62" data-neighbour-left-id="52" data-neighbour-right-id="54" data-posted="N">
+					<div id="C53_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C53_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C53_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C53_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C53_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C53_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C53_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C53_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C53_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C53_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C53_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C54" tabindex="54" data-row="6" data-column="9" data-box="6" data-neighbour-above-id="45" data-neighbour-below-id="63" data-neighbour-left-id="53" data-neighbour-right-id="55" data-posted="N">
+					<div id="C54_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C54_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C54_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C54_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C54_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C54_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C54_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C54_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C54_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C54_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C54_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+					<div style="clear: both;"></div>
+					<div class="gridCell border    bt  cell" id="C55" tabindex="55" data-row="7" data-column="1" data-box="7" data-neighbour-above-id="46" data-neighbour-below-id="64" data-neighbour-left-id="54" data-neighbour-right-id="56" data-posted="N">
+					<div id="C55_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C55_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C55_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C55_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C55_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C55_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C55_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C55_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C55_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C55_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C55_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C56" tabindex="56" data-row="7" data-column="2" data-box="7" data-neighbour-above-id="47" data-neighbour-below-id="65" data-neighbour-left-id="55" data-neighbour-right-id="57" data-posted="N">
+					<div id="C56_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C56_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C56_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C56_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C56_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C56_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C56_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C56_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C56_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C56_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C56_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C57" tabindex="57" data-row="7" data-column="3" data-box="7" data-neighbour-above-id="48" data-neighbour-below-id="66" data-neighbour-left-id="56" data-neighbour-right-id="58" data-posted="N">
+					<div id="C57_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C57_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C57_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C57_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C57_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C57_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C57_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C57_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C57_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C57_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C57_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  bt  cell" id="C58" tabindex="58" data-row="7" data-column="4" data-box="8" data-neighbour-above-id="49" data-neighbour-below-id="67" data-neighbour-left-id="57" data-neighbour-right-id="59" data-posted="N">
+					<div id="C58_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C58_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C58_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C58_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C58_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C58_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C58_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C58_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C58_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C58_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C58_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C59" tabindex="59" data-row="7" data-column="5" data-box="8" data-neighbour-above-id="50" data-neighbour-below-id="68" data-neighbour-left-id="58" data-neighbour-right-id="60" data-posted="N">
+					<div id="C59_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C59_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C59_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C59_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C59_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C59_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C59_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C59_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C59_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C59_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C59_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C60" tabindex="60" data-row="7" data-column="6" data-box="8" data-neighbour-above-id="51" data-neighbour-below-id="69" data-neighbour-left-id="59" data-neighbour-right-id="61" data-posted="N">
+					<div id="C60_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C60_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C60_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C60_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C60_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C60_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C60_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C60_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C60_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C60_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C60_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  bt  cell" id="C61" tabindex="61" data-row="7" data-column="7" data-box="9" data-neighbour-above-id="52" data-neighbour-below-id="70" data-neighbour-left-id="60" data-neighbour-right-id="62" data-posted="N">
+					<div id="C61_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C61_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C61_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C61_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C61_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C61_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C61_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C61_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C61_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C61_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C61_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C62" tabindex="62" data-row="7" data-column="8" data-box="9" data-neighbour-above-id="53" data-neighbour-below-id="71" data-neighbour-left-id="61" data-neighbour-right-id="63" data-posted="N">
+					<div id="C62_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C62_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C62_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C62_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C62_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C62_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C62_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C62_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C62_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C62_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C62_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  bt  cell" id="C63" tabindex="63" data-row="7" data-column="9" data-box="9" data-neighbour-above-id="54" data-neighbour-below-id="72" data-neighbour-left-id="62" data-neighbour-right-id="64" data-posted="N">
+					<div id="C63_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C63_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C63_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C63_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C63_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C63_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C63_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C63_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C63_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C63_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C63_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+					<div style="clear: both;"></div>
+					<div class="gridCell border    ct  cell" id="C64" tabindex="64" data-row="8" data-column="1" data-box="7" data-neighbour-above-id="55" data-neighbour-below-id="73" data-neighbour-left-id="63" data-neighbour-right-id="65" data-posted="N">
+					<div id="C64_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C64_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C64_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C64_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C64_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C64_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C64_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C64_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C64_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C64_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C64_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C65" tabindex="65" data-row="8" data-column="2" data-box="7" data-neighbour-above-id="56" data-neighbour-below-id="74" data-neighbour-left-id="64" data-neighbour-right-id="66" data-posted="N">
+					<div id="C65_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C65_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C65_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C65_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C65_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C65_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C65_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C65_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C65_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C65_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C65_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C66" tabindex="66" data-row="8" data-column="3" data-box="7" data-neighbour-above-id="57" data-neighbour-below-id="75" data-neighbour-left-id="65" data-neighbour-right-id="67" data-posted="N">
+					<div id="C66_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C66_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C66_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C66_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C66_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C66_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C66_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C66_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C66_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C66_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C66_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C67" tabindex="67" data-row="8" data-column="4" data-box="8" data-neighbour-above-id="58" data-neighbour-below-id="76" data-neighbour-left-id="66" data-neighbour-right-id="68" data-posted="N">
+					<div id="C67_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C67_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C67_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C67_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C67_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C67_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C67_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C67_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C67_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C67_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C67_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C68" tabindex="68" data-row="8" data-column="5" data-box="8" data-neighbour-above-id="59" data-neighbour-below-id="77" data-neighbour-left-id="67" data-neighbour-right-id="69" data-posted="N">
+					<div id="C68_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C68_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C68_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C68_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C68_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C68_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C68_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C68_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C68_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C68_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C68_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C69" tabindex="69" data-row="8" data-column="6" data-box="8" data-neighbour-above-id="60" data-neighbour-below-id="78" data-neighbour-left-id="68" data-neighbour-right-id="70" data-posted="N">
+					<div id="C69_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C69_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C69_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C69_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C69_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C69_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C69_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C69_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C69_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C69_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C69_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C70" tabindex="70" data-row="8" data-column="7" data-box="9" data-neighbour-above-id="61" data-neighbour-below-id="79" data-neighbour-left-id="69" data-neighbour-right-id="71" data-posted="N">
+					<div id="C70_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C70_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C70_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C70_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C70_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C70_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C70_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C70_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C70_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C70_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C70_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C71" tabindex="71" data-row="8" data-column="8" data-box="9" data-neighbour-above-id="62" data-neighbour-below-id="80" data-neighbour-left-id="70" data-neighbour-right-id="72" data-posted="N">
+					<div id="C71_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C71_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C71_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C71_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C71_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C71_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C71_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C71_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C71_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C71_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C71_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C72" tabindex="72" data-row="8" data-column="9" data-box="9" data-neighbour-above-id="63" data-neighbour-below-id="81" data-neighbour-left-id="71" data-neighbour-right-id="73" data-posted="N">
+					<div id="C72_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C72_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C72_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C72_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C72_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C72_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C72_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C72_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C72_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C72_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C72_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+					<div style="clear: both;"></div>
+					<div class="gridCell border    ct  cell" id="C73" tabindex="73" data-row="9" data-column="1" data-box="7" data-neighbour-above-id="64" data-neighbour-below-id="1" data-neighbour-left-id="72" data-neighbour-right-id="74" data-posted="N">
+					<div id="C73_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C73_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C73_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C73_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C73_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C73_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C73_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C73_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C73_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C73_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C73_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C74" tabindex="74" data-row="9" data-column="2" data-box="7" data-neighbour-above-id="65" data-neighbour-below-id="2" data-neighbour-left-id="73" data-neighbour-right-id="75" data-posted="N">
+					<div id="C74_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C74_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C74_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C74_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C74_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C74_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C74_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C74_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C74_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C74_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C74_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C75" tabindex="75" data-row="9" data-column="3" data-box="7" data-neighbour-above-id="66" data-neighbour-below-id="3" data-neighbour-left-id="74" data-neighbour-right-id="76" data-posted="N">
+					<div id="C75_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C75_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C75_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C75_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C75_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C75_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C75_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C75_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C75_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C75_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C75_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C76" tabindex="76" data-row="9" data-column="4" data-box="8" data-neighbour-above-id="67" data-neighbour-below-id="4" data-neighbour-left-id="75" data-neighbour-right-id="77" data-posted="N">
+					<div id="C76_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C76_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C76_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C76_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C76_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C76_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C76_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C76_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C76_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C76_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C76_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C77" tabindex="77" data-row="9" data-column="5" data-box="8" data-neighbour-above-id="68" data-neighbour-below-id="5" data-neighbour-left-id="76" data-neighbour-right-id="78" data-posted="N">
+					<div id="C77_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C77_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C77_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C77_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C77_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C77_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C77_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C77_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C77_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C77_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C77_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C78" tabindex="78" data-row="9" data-column="6" data-box="8" data-neighbour-above-id="69" data-neighbour-below-id="6" data-neighbour-left-id="77" data-neighbour-right-id="79" data-posted="N">
+					<div id="C78_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C78_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C78_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C78_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C78_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C78_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C78_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C78_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C78_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C78_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C78_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    bl  ct  cell" id="C79" tabindex="79" data-row="9" data-column="7" data-box="9" data-neighbour-above-id="70" data-neighbour-below-id="7" data-neighbour-left-id="78" data-neighbour-right-id="80" data-posted="N">
+					<div id="C79_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C79_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C79_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C79_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C79_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C79_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C79_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C79_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C79_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C79_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C79_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C80" tabindex="80" data-row="9" data-column="8" data-box="9" data-neighbour-above-id="71" data-neighbour-below-id="8" data-neighbour-left-id="79" data-neighbour-right-id="81" data-posted="N">
+					<div id="C80_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C80_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C80_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C80_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C80_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C80_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C80_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C80_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C80_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C80_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C80_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+			<div class="gridCell border    cl  ct  cell" id="C81" tabindex="81" data-row="9" data-column="9" data-box="9" data-neighbour-above-id="72" data-neighbour-below-id="9" data-neighbour-left-id="80" data-neighbour-right-id="1" data-posted="N">
+					<div id="C81_INPUT_CONTAINER" class="gridCellInputContainer " style=" display:none  
+			">
+			<div class=" gridCellValue "></div>
+		</div>
+				<div id="C81_CANDIDATE_CONTAINER" c="" class="gridCellCandidateContainer " style=" display:block">
+						<div class="gridCellCandidate " id="C81_1" data-content="1" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C81_2" data-content="2" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C81_3" data-content="3" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C81_4" data-content="4" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C81_5" data-content="5" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C81_6" data-content="6" tabindex="-1"></div>
+						<div style="clear: both"></div>
+							<div class="gridCellCandidate " id="C81_7" data-content="7" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C81_8" data-content="8" tabindex="-1"></div>
+					<div class="gridCellCandidate " id="C81_9" data-content="9" tabindex="-1"></div>
+				</div>
+				</div>
+					<div style="clear: both;"></div>
+					</div>
+	 <br>
+			<div style="clear: both"></div>
+
+			<!-- Keypad -->
+			<div id="keypadContainer">
+				<div id="keypadMessageBlock" class="rounded response" style="display: none"></div>
+				<div data-keycode="49" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">1</div>
+				<div data-keycode="50" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">2</div>
+				<div data-keycode="51" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">3</div>
+				<div data-keycode="52" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">4</div>
+				<div data-keycode="53" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">5</div>
+				<div data-keycode="54" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">6</div>
+				<div data-keycode="55" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">7</div>
+				<div data-keycode="56" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">8</div>
+				<div data-keycode="57" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">9</div>
+				<div data-keycode="46" tabindex="-1" class="keypadItem rounded" data-event-category="keypadItem">
+					<i class="fas fa-eraser" aria-hidden="true" data-keycode="46" style="padding-top: 8px"></i>
+				</div>
+				<div id="keypadEdit" tabindex="-1" class="keypadItem rounded">
+					<i class="fas fa-edit" aria-hidden="true"></i>
+				</div>
+				<div id="keypadUndo" tabindex="-1" class="keypadItem rounded">
+					<i class="fas fa-undo" aria-hidden="true"></i>
+				</div>
+				<div id="keypadClear" tabindex="-1" class="keypadItem rounded">
+					<i class="fas fa-trash" aria-hidden="true"></i>
+				</div>
+				<div id="keypadLock" tabindex="-1" class="keypadItem rounded">
+					<i class="fas fa-lock" aria-hidden="true"></i>
+				</div>
+				<div id="keypadUnlock" tabindex="-1" class="keypadItem rounded">
+					<i class="fas fa-unlock" aria-hidden="true"></i>
+				</div>
+				<div tabindex="-1" class="keypadItem rounded keypadPlaceHolder" style="background: transparent; border-color: transparent"></div>
+				<div id="keypadPrevious" tabindex="-1" class="keypadItem rounded">
+					<i class="fas fa-chevron-left" aria-hidden="true"></i>
+				</div>
+				<div id="keypadNext" tabindex="-1" class="keypadItem rounded">
+					<i class="fas fa-chevron-right" aria-hidden="true"></i>
+				</div>
+				<div style="clear: both"></div>
+			</div>
+			<div style="clear: both"></div>
+
+		</div>
+
+		<!-- Function Block -->
+		<div id="functionContainer">
+			<fieldset id="functionArea">
+				<legend id="functionAreaLegend">Features</legend>
+				<div id="analysisMessageBlock" class="rounded response" style="display: none"></div>
+				<div id="candidateEditingState" class="rounded response errorResponse">Candidate Editing via the keyboard is active</div>
+				<div id="puzzleMessageBlock" class="rounded response" style="display: none"></div>
+				<!-- Solving -->
+				<div style="margin-top: 0px" class="functionGroupTitle">Solving</div>
+				<div id="solvingMessageBlock" class="rounded response" style="display: none"></div>
+				<div class="functionButton rounded" tabindex="-1" id="EVENT_SOLVECELL" data-event-type="SOLVECELL" data-event-category="postback" data-title="Solves the cell of your choice. Click in the cell you want to solve first then click this button.">
+					Solve Cell</div>
+				<div class="functionButton rounded" tabindex="-1" id="EVENT_SOLVE_PARTIALLY" data-event-type="SOLVE_PARTIALLY" data-event-category="postback" data-title="Solves the puzzle partially according to the preference settings. The preferences icon is in the main menu at the top of the page.">Solve
+					Partially</div>
+				<div class="functionButton rounded" tabindex="-1" id="EVENT_SOLVE" data-event-type="SOLVE" data-event-category="postback" style="text-align: left;" data-title="Solves the puzzle completely.">
+					&nbsp;&nbsp;<i class="fas fa-magic">&nbsp;&nbsp;</i>Solve
+				</div>
+				<div style="clear: both"></div>
+				<!-- Puzzle Analysis -->
+				<div class="functionGroupTitle">Puzzle Analysis</div>
+				<div class="functionButton rounded" tabindex="-1" id="EVENT_CHECK" data-event-type="CHECK" data-event-category="postback" style="text-align: left;" data-title="Checks if the puzzle is valid, if it can be solved and if it has a single solution">
+					&nbsp;&nbsp;<i class="fas fa-check"></i>&nbsp;&nbsp;Check
+				</div>
+				<div class="functionButton rounded" tabindex="-1" id="EVENT_RATE" data-event-category="postback" data-event-type="RATE" data-title="Display a difficulty rating for the remaining unsolved cells of the puzzle. Difficulty ratings are based on the techniques needed to solve the puzzle logically.">Rate
+					Difficulty</div>
+				<div class="functionButton rounded" tabindex="-1" style="text-align: left;" id="EVENT_HINT" data-event-category="postback" data-event-type="HINT" data-title="Request a hint to help you solve the puzzle. A hint will either identify a cell which can be solved or one or more cells where candidates can be removed.">
+					&nbsp;&nbsp;<i class="far fa-lightbulb"></i>&nbsp;&nbsp;Hint
+				</div>
+				<div style="clear: both"></div>
+				<!-- Candidates -->
+				<div class="functionGroupTitle">Candidates</div>
+				<div class="functionButton rounded" tabindex="-1" id="EVENT_GENERATE_CANDIDATES" style="text-align: left;" data-event-type="GENERATE_CANDIDATES" data-event-category="postback" data-title="Generate candidate values for all empty cells">
+					&nbsp;&nbsp;<i class="fas fa-pencil-alt"></i>&nbsp;&nbsp;Generate
+				</div>
+				<div class="functionButton rounded" tabindex="-1" id="EVENT_CLEAR_CANDIDATES" data-event-type="CLEAR_CANDIDATES" data-title="Removes all candidates from all cells">Remove</div>
+				<div class="functionButton rounded" tabindex="-1" data-title="Check to edit candidates using the keyboard" id="CANDIDATE_CHECKBOX">
+					<input type="checkbox" style="margin-left: 10px;" id="EVENT_EDIT_CANDIDATES"><label id="EDIT_CANDIDATES_LABEL" for="EVENT_EDIT_CANDIDATES">Edit</label>
+				</div>
+				<div style="clear: both"></div>
+				<!-- Puzzle -->
+				<div class="functionGroupTitle">Puzzle</div>
+									<div class="functionButton rounded" tabindex="-1" data-title="Load a saved puzzle into the grid" style="text-align: left;" data-event-category="postback" id="EVENT_LOAD">
+					&nbsp;&nbsp;<i class="fas fa-upload"></i>&nbsp;&nbsp;Load
+				</div>
+				<div class="functionButton rounded" tabindex="-1" data-title="Save the puzzle currently displayed in the grid" style="text-align: left;" data-event-category="postback" id="EVENT_SAVE">
+					&nbsp;&nbsp;<i class="fas fa-save"></i>&nbsp;&nbsp;Save
+				</div>
+								
+				<div class="functionButton rounded" tabindex="-1" data-title="Seed the grid from a pasted character string" style="text-align: left;" id="EVENT_SEED">
+					&nbsp;&nbsp;<i class="fas fa-file-upload"></i>&nbsp;&nbsp;Seed
+				</div>
+				<div style="clear: both"></div>
+				<div class="functionButton rounded" tabindex="-1" id="EVENT_PRINT" style="text-align: left;" data-event-category="postback" data-title="Print the contents of the grid">
+					&nbsp;&nbsp;<i class="fas fa-print"></i>&nbsp;&nbsp;Print
+				</div>
+				<div class="functionButton rounded" tabindex="-1" style="text-align: left;" data-event-type="CLEAR" data-event-category="postback" data-title="Reset the grid. Empties all cells and removes all candidates" id="EVENT_CLEAR">
+					&nbsp;&nbsp;<i class="fas fa-eraser"></i>&nbsp;&nbsp;Clear
+				</div>
+				<div class="functionButton rounded" tabindex="-1" style="text-align: left;" data-event-category="postback" data-title="Revert changes one by one" id="EVENT_UNDO">
+					&nbsp;&nbsp;<i class="fas fa-undo"></i>&nbsp;&nbsp;Undo
+				</div>
+				<div style="clear: both"></div>
+				<!-- Sample puzzles -->
+				<div class="functionGroupTitle">Samples ( 12393 sample puzzles available )</div>
+				<div class="functionButton rounded" tabindex="-1" id="EVENT_SAMPLES" data-title="Click for sample puzzles" data-event-type="SAMPLES">Samples ...</div>
+			</fieldset>
+			<!--  Social buttons -->
+							<div id="socialContainer">
+				<br>
+				<div style="float: left; margin-right: 10px;">
+					<a href="https://www.twitter.com/sudokuSolutions"><img src="https://twitter-badges.s3.amazonaws.com/twitter-c.png" alt="Follow sudokuSolutions on Twitter"> </a>
+				</div>
+				<div style="float: left; margin-right: 10px;">
+					<div class="fb-like fb_iframe_widget" data-href="http://www.sudoku-solutions.com" data-width="120" data-layout="button_count" data-action="like" data-show-faces="false" data-share="true" fb-xfbml-state="rendered" fb-iframe-plugin-query="action=like&amp;app_id=&amp;container_width=0&amp;href=http%3A%2F%2Fwww.sudoku-solutions.com%2F&amp;layout=button_count&amp;locale=en_US&amp;sdk=joey&amp;share=true&amp;show_faces=false&amp;width=120"><span style="vertical-align: bottom; width: 0px; height: 0px;"><iframe name="fcd1ab4043b980a88" width="120px" height="1000px" data-testid="fb:like Facebook Social Plugin" title="fb:like Facebook Social Plugin" frameborder="0" allowtransparency="true" allowfullscreen="true" scrolling="no" allow="encrypted-media" src="https://www.facebook.com/v2.0/plugins/like.php?action=like&amp;app_id=&amp;channel=https%3A%2F%2Fstaticxx.facebook.com%2Fx%2Fconnect%2Fxd_arbiter%2F%3Fversion%3D46%23cb%3Dfe6a42a1e9621446b%26domain%3Dwww.sudoku-solutions.com%26is_canvas%3Dfalse%26origin%3Dhttps%253A%252F%252Fwww.sudoku-solutions.com%252Ff88efde427a9110d8%26relation%3Dparent.parent&amp;container_width=0&amp;href=http%3A%2F%2Fwww.sudoku-solutions.com%2F&amp;layout=button_count&amp;locale=en_US&amp;sdk=joey&amp;share=true&amp;show_faces=false&amp;width=120" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; visibility: visible; width: 0px; height: 0px;" class=""></iframe></span></div>
+				</div>
+			</div>
+						<div style="clear: both"></div>
+		</div>
+
+		<div style="clear: both"></div>
+	</div>
+
+	<div style="clear: both"></div>
+
+	<div id="desktopFooterAd" align="center">
+									<script async="" src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- sudoku9Footer -->
+<ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-8052620676607329" data-ad-slot="0245795854" data-adsbygoogle-status="done" data-ad-status="filled"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; height: 90px; width: 728px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:728px;height:90px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="728" height="90" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" allow="attribution-reporting; run-ad-auction" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8052620676607329&amp;output=html&amp;h=90&amp;slotname=0245795854&amp;adk=1182717790&amp;adf=2945738146&amp;pi=t.ma~as.0245795854&amp;w=728&amp;lmt=1775827433&amp;format=728x90&amp;url=https%3A%2F%2Fwww.sudoku-solutions.com%2F&amp;aiof=9&amp;asro=0&amp;aiapmd=0.0001&amp;aiapmid=1&amp;aiactd=0&amp;aicctd=0&amp;ailctd=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;uach=WyJMaW51eCIsIjYuNS4wIiwieDg2IiwiIiwiIixudWxsLDAsbnVsbCwiNjQiLFtbIk5vdChBOkJyYW5kIiwiOTkuMC4wLjAiXSxbIkdvb2dsZSBDaHJvbWUiLCIxNDQuMC43NTU5LjEzMyJdLFsiQ2hyb21pdW0iLCIxNDQuMC43NTU5LjEzMyJdXSwwXQ..&amp;abgtt=9&amp;dt=1775827433722&amp;bpp=2&amp;bdt=163&amp;idt=42&amp;shv=r20260408&amp;mjsv=m202604070101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;cookie=ID%3D6cf3a740a42258b8%3AT%3D1775827299%3ART%3D1775827299%3AS%3DALNI_MY5_-RBqIQ2dW7IGyjy9Dk8sU_Hwg&amp;gpic=UID%3D00001247c6137068%3AT%3D1775827299%3ART%3D1775827299%3AS%3DALNI_MaphXoMylvCNWnVKSRHf3wltCc8Vg&amp;eo_id_str=ID%3Dbcd4f6348162a6e4%3AT%3D1775827299%3ART%3D1775827299%3AS%3DAA-AfjZrc3VHYDQTqHl4DKSdewGU&amp;correlator=2242737155522&amp;frm=20&amp;pv=2&amp;u_tz=0&amp;u_his=1&amp;u_h=800&amp;u_w=1400&amp;u_ah=720&amp;u_aw=1400&amp;u_cd=24&amp;u_sd=1&amp;dmc=8&amp;adx=186&amp;ady=550&amp;biw=1280&amp;bih=577&amp;scr_x=0&amp;scr_y=0&amp;eid=95384087%2C95386951%2C95387623%2C95386362%2C95386955%2C95373848%2C95388044&amp;oid=2&amp;pvsid=2864289061324901&amp;tmod=1715878345&amp;uas=0&amp;nvt=1&amp;fc=896&amp;brdim=0%2C0%2C0%2C0%2C1400%2C0%2C1280%2C720%2C1280%2C577&amp;vis=1&amp;rsz=%7C%7CeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=0&amp;bc=31&amp;bz=1&amp;ifi=1&amp;uci=a!1&amp;fsb=1&amp;dtd=57" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement" data-google-query-id="CI2q_9qw45MDFbJzDwId9fc2Aw" data-load-complete="true"></iframe></div></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+						</div>
+	
+
+	<div style="clear: both"></div>
+
+	<div class="content-box white-box shadow">
+		<h1>About this Sudoku Solver</h1>
+		<p>This solver offers a number of features to help you improve your solving skills and practice solving strategies.</p>
+		<h2>Solve Features</h2>
+		<p>Enter the numbers of the puzzle you want to solve in the grid. You can solve the puzzle completely, partially or
+			solve a single cell using the buttons in the Solving section of the Features block.</p>
+			<p>
+<strong>Button: Solve Cell</strong>
+<br>
+Solves the cell of your choice. Click in the cell you want to solve
+	first, then click this button
+<br>
+<br>
+
+<strong>Button: Solve</strong>
+<br>
+Solves the puzzle completely
+<br>
+<br>
+
+<strong>Button: Solve Partially</strong>
+<br>	
+Solves the puzzle partially according to the preference settings. To
+set the preferences, click on the <i class="fa fa-gear"></i> icon in
+the main menu at the top of the page.
+</p>
+		<h2>Helper Features</h2>
+		<p>The solver provides several analysis features which allow you to check if a puzzle is valid, rate the difficulty of
+			a puzzle or get hints on how to solve a puzzle step by step.</p>
+			<p>
+	<strong>Button: Check</strong> <br> Checks if the puzzle is valid,
+	can be solved and has a single solution
+</p>
+<p>
+	<strong>Button: Rate Difficulty</strong> <br> Display a difficulty
+	rating for the remaining unsolved cells of the puzzle. Ratings are
+	based on the techniques needed to solve the puzzle logically. Below is
+	the list of ratings and associated solving techniques:
+</p>
+
+<div style="width: 90%; border: 1px solid gray; padding: 5px; font-size:1.2em; line-height:1.4em;">
+	<div style="width: 20%; float: left">
+		<b>Rating</b>
+	</div>
+	<div style="width: 80%; float: left">
+		<b>Solution Techniques</b>
+	</div>
+	<div style="clear: both"></div>
+	<div style="width: 20%; float: left">Simple</div>
+	<div style="width: 80%; float: left">Naked Single, Hidden Single</div>
+	<div style="clear: both"></div>
+	<div style="width: 20%; float: left">Easy</div>
+	<div style="width: 80%; float: left">Naked Pair, Hidden Pair, Pointing
+		Pairs</div>
+	<div style="clear: both"></div>
+	<div style="width: 20%; float: left">Medium</div>
+	<div style="width: 80%; float: left">Naked Triple, Naked Quad, Pointing
+		Triples, Hidden Triple, Hidden Quad</div>
+	<div style="clear: both"></div>
+	<div style="width: 20%; float: left">Hard</div>
+	<div style="width: 80%; float: left">XWing, Swordfish, Jellyfish,
+		XYWing, XYZWing</div>
+	<div style="clear: both"></div>
+</div>
+
+<p>
+	<strong>Button: Hint</strong> 
+	<br>
+	Request a hint to find the next cell to
+	solve. A hint will either identify a cell which can be solved or a cell
+	or cells where candidates can be removed. If candidates are entered on
+	the grid, those candidates will be used to help provide a hint,
+	otherwise the solver will generate the candidates in the background. <br>
+	<span style="color: red"> Please Note: If the candidates entered are
+		wrong or incomplete, the solver will not be able to provide a correct
+		hint. </span>
+</p>
+			<p>
+	<strong>Button: Generate</strong>
+	<br>
+	Generate candidate values for all empty cells
+	<br>
+	<br>
+
+	<strong>Button: Remove</strong>
+	<br>
+	Removes all candidates from all cells
+	<br>
+	<br>
+
+	<strong>Checkbox: Edit Candidates</strong>
+	<br>
+	When checked candidates can be edited using the keyboard
+	You can edit candidates using the keyboard or the mouse.
+	<br>
+	<br>
+
+	<strong>Editing Candidates using the Keyboard</strong>
+	<br>
+	- Click the Edit Candidates checkbox first.
+	<br>
+	- Click in the cell you want to edit
+	<br>
+	- Type the candidate number to add it
+	<br>
+	- Type the candidate number again to remove it
+	<br>
+	- Type the DELETE Key to remove all candidates in a cell
+	<br>
+	<br>
+
+	<strong>Editing Candidates using the Mouse</strong>
+	<br>
+	- Click in an empty cell
+	<br>
+	- Click on the position of a candidate to add it
+	<br>
+	- Click on a candidate to remove it
+</p>			<p>
+<strong>Button: Load</strong>
+<br>
+Load a saved puzzle into the grid.
+<br>
+<br>
+
+<strong>Button: Save</strong>
+<br>
+Save the puzzle currently displayed in the grid.
+<br>
+<br>
+
+<strong>Button: Seed</strong>
+<br>
+Seed the grid from a pasted character string
+<br>
+<br>
+
+<strong>Button: Print</strong>
+<br>
+Print the contents of the grid
+<br>
+<br>
+
+<strong>Button: Clear</strong>
+<br>
+Reset the grid. Empties all cells and removes all candidates
+<br>
+<br>
+
+<strong>Button: Undo</strong>
+<br>
+Revert changes one by one
+
+</p>			
+		<h2>Free Puzzles</h2>
+		<p>Thousands of free puzzles in varying grades of difficulty are available. Just click on the relevant sample button
+			on the right hand side to load a puzzle of that difficulty to the grid.</p>
+	</div>
+	<br> <br>
+	<div id="footer" style="font-size: 12pt; text-align: center">
+		<a href="https://www.sudoku-solutions.com/index.php?section=privacy">Privacy Policy</a>. Comments and suggestions to <a href="mailto:support@sudoku-solutions.com">support@sudoku-solutions.com</a>
+	</div>
+
+</div>
+
+
+
+	<div id="RHSAd">
+								</div>
+	
+
+<div style="clear: both"></div>
+
+<!-- Popups -->
+<div id="popupComment" class="popupDialog" style="display: none; text-align: left">
+
+	<div class="popupDialogTitle">Feedback / Comments</div>
+	<br>
+	<div class="popupDialogContent">
+		<!-- Comments -->
+		<div>
+		If you have a question you may find it already answered in one of the most frequently asked questions below: </div>
+		<div class="fb_subTitle">FAQs</div>
+		<div>
+			<a class="fb_FAQButton" id="FAQNoHintButton">No
+				hints available</a>
+		</div>
+		<div class="fb_FAQContent" id="FAQNoHintContent">
+			When a hint is requested, the solver uses a set of solving
+				techniques to find the next step to solve the puzzle. For most
+				puzzles a hint can be provided, however for some extremely difficult
+				puzzles the solver will not be able to provide a hint and will
+				return the message "No Hints Available".
+				<br>
+			This does not mean that the puzzle cannot be solved logically, it
+				means that the limitations of the solver have been reached.
+		</div>
+		<div>
+			<a class="fb_FAQButton" id="fb_FAQNoSolutionButton">No
+				solution</a>
+		</div>
+		<div class="fb_FAQContent" id="fb_FAQNoSolutionContent">
+			The solver returns this message when there is no solution for a
+				puzzle. This can be due to an incorrectly specified cell value or an
+				invalid candidate. Please recheck your input, clear your candidates
+				and retry. If the solver still cannot solve the puzzle, then the
+				puzzle is invalid.
+		</div>
+		<div>
+			<a class="fb_FAQButton" id="fb_FAQMultipleSolutionsButton">Multiple solutions</a>
+		</div>
+		<div class="fb_FAQContent" id="fb_FAQMultipleSolutionsContent">
+			Some puzzles have multiple solutions. Since puzzles with multiples
+				solutions cannot be solved logically, they are technically invalid.
+				It is a good idea to check if a puzzle has a unique solution using
+				the "Check" function before starting to solve it.
+		</div>
+		<div class="fb_subTitle">Comments</div>
+		<div>
+			<textarea id="fb_comment" rows="10" cols="30" tabindex="-1">If you have a comment or suggestion just click in this box and enter it here. If you would like a reply, please put your email address to your comment.</textarea>
+		</div>
+	</div>
+</div>
+<div id="popupCommunity" class="popupDialog" style="display: none;">
+	<div class="popupDialogTitle">Community site</div>
+	<div class="popupDialogContent">
+		<div>
+			<p>
+				The community site is a members only version of sudoku-solutions.com providing additional features including:
+			</p>
+			<ul>
+			 <li>an ad-free version of the solver</li>
+			 <li>access to user forums</li>
+			 <li>improved puzzle management</li>
+			</ul>
+			<p>
+			The site currently has <b>103</b> members. 
+			</p>
+			<br>
+			<p>
+			To access the community site click the <b>Login</b> button below.
+			<br><br>
+			To sign-up as a new member click the <b>Register</b> button below.
+			</p>
+			<div class="functionButton rounded" tabindex="-1" id="userLogin" data-title="Login to the community site" data-target-url="/members/login">Login</div>
+			<div style="clear:both"></div>
+			<div class="functionButton rounded" tabindex="-1" id="userRegister" data-title="Register as a new member" data-target-url="/members/register/test-subscription">Register</div>
+		</div>
+	</div>
+</div>
+
+
+<div id="popupPreferences" class="popupDialog" style="display: none">
+	<div class="popupDialogTitle">Preferences</div>
+	<div id="tabs" class="popupDialogContent ui-tabs ui-corner-all ui-widget ui-widget-content">
+		<ul role="tablist" class="ui-tabs-nav ui-corner-all ui-helper-reset ui-helper-clearfix ui-widget-header">
+			<li role="tab" tabindex="0" class="ui-tabs-tab ui-corner-top ui-state-default ui-tab ui-tabs-active ui-state-active" aria-controls="tabs-1" aria-labelledby="ui-id-1" aria-selected="true" aria-expanded="true"><a href="#tabs-1" role="presentation" tabindex="-1" class="ui-tabs-anchor" id="ui-id-1">Partial Solving</a></li>
+			<li role="tab" tabindex="-1" class="ui-tabs-tab ui-corner-top ui-state-default ui-tab" aria-controls="tabs-2" aria-labelledby="ui-id-2" aria-selected="false" aria-expanded="false"><a href="#tabs-2" role="presentation" tabindex="-1" class="ui-tabs-anchor" id="ui-id-2">General</a></li>
+		</ul>
+		<div id="tabs-1" aria-labelledby="ui-id-1" role="tabpanel" class="ui-tabs-panel ui-corner-bottom ui-widget-content" aria-hidden="false">
+			<br>
+			<div>
+				The preferences settings below will be used when the <b>"Solve
+				Partially"</b> function is executed. <br> <br>
+			</div>
+			<div>
+				<input type="checkbox" id="PARTIAL_SOLVING_PREFS_TOGGLE_ALL"><label for="PARTIAL_SOLVING_PREFS_TOGGLE_ALL">Select / De-select All
+					Solving Preferences</label>
+			</div>
+
+			<div class="preferencesBlock">
+				<div class="preferenceslegend">Naked Subsets</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_NAKED_SINGLES">
+					<label for="PARTIAL_SOLVING_PREFS_NAKED_SINGLES">Naked-Singles</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_NAKED_PAIRS">
+					<label for="PARTIAL_SOLVING_PREFS_NAKED_PAIRS">Naked Pairs</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_NAKED_TRIPLES">
+					<label for="PARTIAL_SOLVING_PREFS_NAKED_TRIPLES">Naked Triples</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_NAKED_QUADS">
+					<label for="PARTIAL_SOLVING_PREFS_NAKED_QUADS">Naked Quads</label>
+				</div>
+			</div>
+
+			<div class="preferencesBlock">
+				<div class="preferenceslegend">Hidden Subsets</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_HIDDEN_SINGLES">
+					<label for="PARTIAL_SOLVING_PREFS_HIDDEN_SINGLES">Hidden Singles</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_HIDDEN_PAIRS">
+					<label for="PARTIAL_SOLVING_PREFS_HIDDEN_PAIRS">Hidden Pairs</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_HIDDEN_TRIPLES">
+					<label for="PARTIAL_SOLVING_PREFS_HIDDEN_TRIPLES">Hidden Triples</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_HIDDEN_QUADS">
+					<label for="PARTIAL_SOLVING_PREFS_HIDDEN_QUADS">Hidden Quads</label>
+				</div>
+			</div>
+			<div style="clear: both"></div>
+			<div class="preferencesBlock">
+				<div class="preferenceslegend">Interactions</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_POINTING_PAIRS">
+					<label for="PARTIAL_SOLVING_PREFS_POINTING_PAIRS">Pointing Pairs</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_POINTING_TRIPLES">
+					<label for="PARTIAL_SOLVING_PREFS_POINTING_TRIPLES">Pointing
+						Triples</label>
+				</div>
+			</div>
+			<div class="preferencesBlock">
+				<div class="preferenceslegend">X-Wing Family</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_XWING">
+					<label for="PARTIAL_SOLVING_PREFS_XWING">X-Wing</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_SWORDFISH">
+					<label for="PARTIAL_SOLVING_PREFS_SWORDFISH">Swordfish</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_JELLYFISH">
+					<label for="PARTIAL_SOLVING_PREFS_JELLYFISH">Jellyfish</label>
+				</div>
+				<div style="clear: both"></div>
+			</div>
+			<div class="preferencesBlock">
+				<div class="preferenceslegend">Forced Chains</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_XYWING">
+					<label for="PARTIAL_SOLVING_PREFS_XYWING">XY-Wing</label>
+				</div>
+				<div>
+					<input type="checkbox" class="solvingPreference" id="PARTIAL_SOLVING_PREFS_XYZWING">
+					<label for="PARTIAL_SOLVING_PREFS_XYZWING">XYZ-Wing </label>
+				</div>
+			</div>
+		</div>
+		<div id="tabs-2" style="text-align: left; display: none;" aria-labelledby="ui-id-2" role="tabpanel" class="ui-tabs-panel ui-corner-bottom ui-widget-content" aria-hidden="true">
+			<br>
+			<div>
+				<input type="checkbox" id="GENERAL_PREFS_HIGHLIGHTING">
+				<label for="GENERAL_PREFS_HIGHLIGHTING">When a cell is selected,
+					highlight cells with the same value</label>
+			</div>
+			<div>
+				<input type="checkbox" id="GENERAL_PREFS_STAY_PUT_AFTER_EDIT">
+				<label for="GENERAL_PREFS_STAY_PUT_AFTER_EDIT">Stay put after
+					editing a cell, do not move focus forward</label>
+			</div>
+			<div>
+				<input type="checkbox" id="GENERAL_PREFS_DISABLE_TOOLTIPS">
+				<label for="GENERAL_PREFS_DISABLE_TOOLTIPS">Disable Tooltips</label>
+			</div>
+		</div>
+	</div>
+
+</div>
+<div id="popupSavePuzzle" class="popupDialog" style="display: none;">
+	<div class="popupDialogTitle">Save Puzzle</div>
+	<div class="popupDialogContent">
+		<div>
+			<br>
+			To save the puzzle please first enter an identification code of your
+			choice in the field below. <br> <br> Saved puzzles will be deleted
+			after 60 days. <br> <br>
+			<div id="moreInfoLink" data-text-more="More Information &gt;&gt;" data-text-less="Less Information &lt;&lt;">More Information &gt;&gt;</div>
+			<div id="moreInfoContent" style="display: none">
+				<br> You will be asked for the <b><i>Identification Code</i></b> when you use the
+				LOAD feature to get your puzzle back again later. <br> You can enter
+				anything you like as an identification code however you should pick
+				something which is easy to remember and not likely to be used by
+				someone else. Please do not use personal information as a code. <br>
+				<br> Please Note: <br> • Identification codes are not case
+				sensitive <br> • The code must be at least 10 characters long
+				<br> • Multiple different puzzles can be saved under the same
+				identification code.
+				<br><br>
+				In the <b><i>Comment</i></b> field you can optionally add a note to help identify the puzzle later.
+			</div>
+			<br> <br> <b>Identification Code</b>
+			<span style="display: none" id="saveIdentificationCodeError"><br>The
+				Identification Code must be at least 10 characters</span>
+			<br> <input type="text" size="30" style="font-size: 12pt" id="saveIdentificationCode">
+			<br> <br> <b>Comment (Optional)</b>
+			<br> <input type="text" size="50" style="font-size: 12pt" id="saveComment">
+		</div>
+	</div>
+</div>
+<div id="popupSaveMemberPuzzle" class="popupDialog" style="display: none;">
+	<div class="popupDialogTitle">Save Puzzle</div>
+	<div class="popupDialogContent">
+			<p>Here you can save the puzzle currently displayed in the grid in the database area reserved for your username.</p>
+			<br>
+			<p>The puzzle will be saved with the current date and time to help you identify the puzzle later. Additionally 
+			In the <b><i>Comment</i></b> field below you can optionally add a short descriptive note.</p>
+			<br>
+			To manage saved puzzles later, click on the <b>Manage</b> button on the main page.
+			</div>
+			<input type="hidden" id="smp_username" value="">
+			<br> <br> <b>Comment (Optional)</b>
+			<br> <input type="text" size="30" style="font-size: 12pt" id="smp_comment">
+	</div>
+
+<div id="popupManagePuzzles" class="popupDialog" style="display: none;">
+	<div class="popupDialogTitle">Manage Puzzles</div>
+	<div class="popupDialogContent">
+		<div>
+			<div id="mp_userName" style="display:none"></div>
+			<div>Here you can manage your saved puzzles.</div>
+			<br><br>
+			<div id="mp_noPuzzlesContainer" style="display:none">
+			You have no saved puzzles.
+			</div>
+			<div id="mp_puzzlesContainerHeader" style="display: none;">
+				<p>Below is the list of your saved puzzles.</p>
+				<p>Click on a puzzle in the list to load it in the grid.</p> 
+				<p>Click on the trash icon to delete the puzzle.</p>
+				<p>Click the close button to return to the grid.</p>
+				<br>
+				<div id="mp_puzzleContainerHeaderTitle">
+					<div style="float:left; width:30%"><b>Date</b></div>
+					<div style="float:left; width:70%"><b>Comment</b></div>
+					<div style="clear:both"></div>					
+				</div>
+			</div>
+			<div id="mp_puzzlesContainer" style="display:none"></div>
+		</div>
+	</div>
+</div>
+
+<!-- Template for puzzle info -->
+<div id="mp_puzzleInfoTemplate" style="display:none">
+	<div class="puzzleInfo">
+		<div class="puzzleTimestamp" style="float:left; width:30%"></div>
+		<div class="puzzleComment" style="float:left; width:65%"></div>
+		<div class="puzzleActions" style="float:left; width:5%">
+			<i class="fas fa-trash tipsyMarkerClass" title="Delete this puzzle"></i></div>
+		<div class="puzzleCellContents" style="display: none"></div>
+		<div class="puzzleCandidateContents" style="display: none"></div>
+		<div class="puzzleUserName" style="display: none"></div>		
+		<div style="clear:both"></div>					
+	</div>
+</div>
+
+<div id="popupLoadPuzzle" class="popupDialog" style="display: none;">
+	<div class="popupDialogTitle">Load Puzzle</div>
+	<div class="popupDialogContent">
+		<div>
+			<br>
+			To load a puzzle please first enter an identification code in the
+			field below. The list of puzzles saved with that identification code
+			will be displayed. <br><br>
+			<div>
+				<b>Identification Code:</b>			
+			</div>
+			<div style="display: none" id="loadIdentificationCodeError">The
+			Identification Code must be at least 10 characters</div>
+			<div style="float: left">
+				<input type="text" size="25" id="loadIdentificationCode">
+			</div>
+			<div style="float: left">
+				<div class="functionButton rounded" tabindex="-1" id="eventFindPuzzles" data-title="Find all puzzles with the specified identification code">Find Puzzles</div>
+			</div>
+			<div style="clear: both"></div>
+			<br>
+			<div id="noResultsContainer" style="display:none">
+			No saved puzzles were found for the specified identification code.
+			</div>
+			<div id="resultContainerHeader" style="display: none;">
+				Below is the list of puzzles saved with your identification code.
+				Click on the puzzle in the list to load it in the grid. Click the close
+				button when you are finished. <br><br>
+				<div id="resultContainerHeaderTitle">
+					<div style="float:left; width:50%"><b>Date Saved</b></div>
+					<div style="float:left; width:50%"><b>Comment</b></div>
+					<div style="clear:both"></div>					
+				</div>
+			</div>
+			<div id="resultContainer" style="display:none"></div>
+		</div>
+	</div>
+</div>
+
+<!-- Template for puzzle info -->
+<div id="puzzleInfoTemplate">
+	<div class="puzzleInfo">
+		<div class="puzzleTimestamp" style="float:left; width:50%"></div>
+		<div class="puzzleComment" style="float:left; width:50%"></div>
+		<div class="puzzleCellContents" style="display: none"></div>
+		<div class="puzzleCandidateContents" style="display: none"></div>
+		<div style="clear:both"></div>					
+	</div>
+</div>
+
+<div id="popupSeedPuzzle" class="popupDialog" style="display: none;">
+	<div class="popupDialogTitle">Seed Puzzle</div>
+	<br>
+	<div class="popupDialogContent">
+		<div>
+			Paste the numbers into the input field below or enter them directly.
+			Press the <b>Fill Grid</b> button to load the numbers into the grid.
+		</div>
+		<br>
+		<textarea id="seedBox" rows="9" cols="8"></textarea>
+	</div>
+</div>
+ <div id="popupHintErrorResponse" class="popupDialog" style="display:none">
+	<div class="popupDialogTitle">Hint</div>
+	<br>
+	<div class="popupDialogContent">
+		<div>
+			<b>There is no hint available.</b>
+			<br><br>
+			<div id="popupHintErrorResponseHintDetails">
+				The solver cannot give a hint because the puzzle is too complex for the solver to solve logically.
+				<br>
+				This does not mean that there is not a logical solution or that you have to guess.
+			</div>
+		</div>
+	</div>
+</div>
+
+ <div id="popupAdBlocker" class="popupDialog helpDialog" style="display: none;">
+	<div class="popupDialogTitle" style="color: red">Please deactivate your
+		Adblocker!</div>
+	<div class="popupDialogContent">
+		<br> You appear to have an Adblocker activated. <br>
+		<br> Please deactivate your ad blocker or add this site to your
+		adblocker whitelist!
+	</div>
+</div>
+
+<div id="popupSamples" class="popupDialog" style="display: none;">
+	<div class="popupDialogTitle">Samples</div>
+	<div class="popupDialogContent">
+		Sample puzzles are categorised according to difficulty. Click on the
+		appropriate button below to select a puzzle of the difficulty of your
+		choice. <br>
+		<br>
+		<div id="functionContainerSamples">
+			<div class="functionButton rounded" tabindex="-1" id="EVENT_RANDOM_SIMPLE" data-event-category="postback" data-event-type="RANDOM_SIMPLE" title="6803 puzzles">Simple
+				Puzzle</div>
+			<div style="clear: both"></div>
+			<div class="functionButton rounded" tabindex="-1" id="EVENT_RANDOM_EASY" data-event-category="postback" data-event-type="RANDOM_EASY" title="4409 puzzles">Easy
+				Puzzle</div>
+			<div style="clear: both"></div>
+			<div class="functionButton rounded" tabindex="-1" id="EVENT_RANDOM_MEDIUM" data-event-category="postback" data-event-type="RANDOM_MEDIUM" title="419 puzzles">Medium
+				Puzzle</div>
+			<div style="clear: both"></div>
+			<div class="functionButton rounded" tabindex="-1" id="EVENT_RANDOM_HARD" data-event-category="postback" data-event-type="RANDOM_HARD" title="762 puzzles">Hard
+				Puzzle</div>
+			<!-- Sample Puzzle ID -->
+			<div style="clear: both"></div>
+			<br> You can also select a puzzle directly by the puzzle number. <br>
+			<br>
+			<div>
+				<b>Sample Puzzle Number:</b>
+			</div>
+			<div class="functionButton rounded" tabindex="-1" data-event-type="SELECT_PUZZLE_BY_ID" title="Select a puzzle by number" id="EVENT_SELECT_PUZZLE_BY_ID">Select Puzzle</div>
+			<div style="float: left">
+				<input type="text" id="SELECTED_PUZZLE_ID" maxlength="5">
+			</div>
+			<div style="clear: both"></div>
+		</div>
+	</div>
+</div>
+ <div id="popupMessage" class="popupDialog" style="display: none">
+	<br>
+	<div class="popupDialogContent">	
+	</div>
+</div>
+ <div id="popupConfirm" class="popupDialog" style="display: none">
+	<br>
+	<div class="popupDialogContent">	
+	</div>
+</div>
+
+<!-- History -->
+<div id="GRID_HISTORY" style="display: none"></div>
+
+<!-- Adblocker -->
+<script src="https://www.sudoku-solutions.com/src/common/javascript/ads.js" type="text/javascript"></script><div id="detectorId" style="display: none;"></div>
+
+<script>
+
+// Initialise the page
+$(document).ready( 
+
+	function() {	
+		// If not a touch screen and tooltips active
+
+					if (!('ontouchstart' in document.documentElement)) {
+				$(".functionButton, #CANDIDATE_CHECKBOX, .tipsyMarkerClass ").tipsy( 
+					{
+						cls : 'tipsyTooltip'
+					}
+				);
+			} 
+				
+
+		var deviceInfo = Object.create(DeviceInfo);
+					deviceInfo.isMobile = false;
+				
+		// Do this first
+		initialisePage($("#GRID_HISTORY").text(), deviceInfo );
+
+		// Process the event
+		var requestedEvent = "NONE";
+		var $message = null;
+		switch (requestedEvent) {
+			case "SOLVE" :
+			case "SOLVECELL" :
+			case "SOLVE_PARTIALLY" :
+				$messageBlock = window.$solvingMessageBlock;
+				break;
+			case "CHECK" :
+			case "RATE" :
+			case "HINT" :
+				$messageBlock = window.$analysisMessageBlock;
+				break;
+			default:
+				// Temporary. Shouldn't happen. Catch all other cases
+				$messageBlock = window.$solvingMessageBlock;
+				break;
+		}
+
+		
+		// Process the response
+		// TODO: $objGrid is null
+		var responseType = "EmptyResponse";
+		var responseText = "";
+ 		switch (responseType) {
+
+			case "CompleteResponse" :
+				var popup = createCompletionPopup();
+				popup.display();
+				break;
+		
+			case "SuccessResponse" :
+				utilShowSuccessMessage($messageBlock, responseText);
+				break;
+
+			case "ErrorResponse" :
+				utilShowErrorMessage($messageBlock, responseText);
+				break;
+
+			case "SolveResponse" :
+				window.viewStepsPopup.display();					
+				break;
+
+			case "MultipleSolutionsResponse" :
+				window.multipleSolutionsPopup.display();					
+
+				// Start the download service
+				var downloadService = Object.create(DownloadService);
+				downloadService.fileName = "duplicateSolutions" ;
+				downloadService.content = $("#MULTIPLE_SOLUTIONS").text().replace(/\n/g,"\r\n");
+				downloadService.trigger = "EVENT_DOWNLOAD_MULTIPLES";
+				downloadService.start();
+				
+				break;
+
+			case "HintResponse" :		
+				$("#VIEWED_HINTS").val(); 
+				window.hintResponsePopup.display();
+	        	break;
+
+			case "HintErrorResponse" :		
+				window.hintErrorResponsePopup.display();
+	        	break;
+	        	
+			default:
+	        	break;
+			
+		} 
+
+		// Start services
+		
+		// Start the autosave service
+		window.autosaveService.desktopMode = true;
+		window.autosaveService.referer = "8.218.7.214";
+		window.autosaveService.puzzleType = "4";
+		window.autosaveService.start();
+
+		// Run the adbService
+					window.adbDetectionService.client = "desktop";
+			window.adbDetectionService.$detector = $("#detectorId");			
+			window.adbDetectionService.referer = "8.218.7.214";			
+			var adbDetected = window.adbDetectionService.execute();
+			if (adbDetected) {
+				var adBlockerPopup = createAdBlockerPopup();
+				adBlockerPopup.display();
+			}
+				
+				// Facebook
+		(function(d, s, id) {
+			  var js, fjs = d.getElementsByTagName(s)[0];
+			  if (d.getElementById(id)) return;
+			  js = d.createElement(s); js.id = id;
+			  js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.0";
+			  fjs.parentNode.insertBefore(js, fjs);
+			}(document, 'script', 'facebook-jssdk'));
+			}	
+			
+);
+</script>
+
+<link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.css">
+<script src="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.js"></script>
+<script>
+window.addEventListener("load", function(){
+window.cookieconsent.initialise({
+  "palette": {
+    "popup": {
+      "background": "#000"
+    },
+    "button": {
+      "background": "#f1d600"
+    }
+  },
+  "theme": "classic",
+  "position": "bottom-left"
+})});
+</script>
+
+
+
+<ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;" data-ad-status="unfilled"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_1" name="aswift_1" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" allow="attribution-reporting; run-ad-auction" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8052620676607329&amp;output=html&amp;adk=1812271804&amp;adf=3025194257&amp;lmt=1775827433&amp;plaf=1%3A2%2C2%3A2%2C7%3A2&amp;plat=1%3A128%2C2%3A128%2C3%3A128%2C4%3A128%2C8%3A128%2C9%3A32776%2C16%3A8388608%2C17%3A32%2C24%3A32%2C25%3A32%2C30%3A1081344%2C32%3A32%2C41%3A32%2C42%3A32%2C43%3A32&amp;format=0x0&amp;url=https%3A%2F%2Fwww.sudoku-solutions.com%2F&amp;pra=7&amp;aiof=9&amp;asro=0&amp;aiapmd=0.0001&amp;aiapmid=1&amp;aiactd=0&amp;aicctd=0&amp;ailctd=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;uach=WyJMaW51eCIsIjYuNS4wIiwieDg2IiwiIiwiIixudWxsLDAsbnVsbCwiNjQiLFtbIk5vdChBOkJyYW5kIiwiOTkuMC4wLjAiXSxbIkdvb2dsZSBDaHJvbWUiLCIxNDQuMC43NTU5LjEzMyJdLFsiQ2hyb21pdW0iLCIxNDQuMC43NTU5LjEzMyJdXSwwXQ..&amp;abgtt=9&amp;dt=1775827433724&amp;bpp=2&amp;bdt=165&amp;idt=70&amp;shv=r20260408&amp;mjsv=m202604070101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;cookie=ID%3D6cf3a740a42258b8%3AT%3D1775827299%3ART%3D1775827299%3AS%3DALNI_MY5_-RBqIQ2dW7IGyjy9Dk8sU_Hwg&amp;gpic=UID%3D00001247c6137068%3AT%3D1775827299%3ART%3D1775827299%3AS%3DALNI_MaphXoMylvCNWnVKSRHf3wltCc8Vg&amp;eo_id_str=ID%3Dbcd4f6348162a6e4%3AT%3D1775827299%3ART%3D1775827299%3AS%3DAA-AfjZrc3VHYDQTqHl4DKSdewGU&amp;prev_fmts=728x90&amp;nras=1&amp;correlator=2242737155522&amp;frm=20&amp;pv=1&amp;u_tz=0&amp;u_his=1&amp;u_h=800&amp;u_w=1400&amp;u_ah=720&amp;u_aw=1400&amp;u_cd=24&amp;u_sd=1&amp;dmc=8&amp;adx=-12245933&amp;ady=-12245933&amp;biw=1280&amp;bih=577&amp;scr_x=0&amp;scr_y=0&amp;eid=95384087%2C95386951%2C95387623%2C95386362%2C95386955%2C95373848%2C95388044&amp;oid=2&amp;pvsid=2864289061324901&amp;tmod=1715878345&amp;uas=0&amp;nvt=1&amp;fsapi=1&amp;fc=896&amp;brdim=0%2C0%2C0%2C0%2C1400%2C0%2C1280%2C720%2C1280%2C577&amp;vis=1&amp;rsz=%7C%7Cs%7C&amp;abl=NS&amp;fu=32768&amp;bc=31&amp;bz=1&amp;ifi=2&amp;uci=a!2&amp;fsb=1&amp;dtd=78" data-google-container-id="a!2" tabindex="0" title="Advertisement" aria-label="Advertisement" data-load-complete="true"></iframe></div></ins><iframe name="googlefcPresent" style="display: none; width: 0px; height: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; z-index: -1000; left: -1000px; top: -1000px;"></iframe><iframe name="__tcfapiLocator" src="about:blank" style="display: none; width: 0px; height: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; z-index: -1000; left: -1000px; top: -1000px;"></iframe><iframe name="googlefcInactive" src="about:blank" style="display: none; width: 0px; height: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; z-index: -1000; left: -1000px; top: -1000px;"></iframe><iframe name="googlefcLoaded" src="about:blank" style="display: none; width: 0px; height: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; z-index: -1000; left: -1000px; top: -1000px;"></iframe><iframe src="https://www.google.com/recaptcha/api2/aframe" width="0" height="0" style="display: none;"></iframe></body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20260408/r20190131/zrt_lookup_fy2021.html" style="display: none;"></iframe></html>

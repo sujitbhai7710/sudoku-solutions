@@ -1,0 +1,81 @@
+body {
+	font:normal 16px/16px verdana, Tahoma, Helvetica, Arial, sans-serif;
+}
+
+/* WP Specials Start */
+*, *:before, *:after {
+	box-sizing: initial;	
+}
+
+#masthead {
+	display:none;
+}
+
+.site-header {
+	display :none
+}
+
+/* WP Specials End */
+
+
+.container {
+	margin:0;
+	padding:0;
+	color:#333;
+	background-color:#fff;
+	text-align:left;
+}
+
+/* links */
+.container a {
+	color:#567e56;
+	text-decoration:none;
+}
+	.container a:hover {
+		color:#186cb3;
+		text-decoration:underline;
+	}
+.container a img, a img:hover {
+	border-width:0;
+}
+
+/* headings */
+.container h1 {
+	margin:1em 0;
+	padding:0;
+	color:#333;
+	font-size:2.8em;
+	line-height:1.5em;
+}
+.container h2 {
+	margin:1em 0;
+	padding:0;
+	color:#333;
+	font-size:2.5em;
+	line-height:1.5em;
+}
+.container h3 {
+	margin:1em 0;
+	padding:0;
+	color:#333;
+	font-size:2.4em;
+	line-height:1.1em;
+}
+.container h4 {
+	margin:1em 0;
+	padding:0;
+	color:#333;
+	font-size:1.4em;
+	line-height:1.5em;
+}
+
+
+/* text blocks */
+.container p {
+	margin:1em 0;
+	font-size:1.2em;
+	line-height:1.6em;
+}
+	.container p.first {
+		margin:0 0 1em 0;
+	}

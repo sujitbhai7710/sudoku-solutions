@@ -1,0 +1,186 @@
+'use client';
+
+import React from 'react';
+import { useSudokuStore } from '@/lib/sudoku-store';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Switch } from '@/components/ui/switch';
+
+export default function FunctionPanel() {
+  const {
+    editCandidates,
+    toggleEditCandidates,
+    solvePuzzle,
+    solveSingleCell,
+    solvePartial,
+    checkPuzzle,
+    getHint,
+    generateCandidates: genCands,
+    removeCandidates,
+    rateDifficultyAction,
+    clearGrid,
+    undo,
+    message,
+    setShowPreferences,
+    setShowLoadDialog,
+    setShowSaveDialog,
+    setShowSeedDialog,
+  } = useSudokuStore();
+
+  const btnClass = 'function-button';
+
+  return (
+    <div className="function-panel">
+      {/* Message */}
+      <div className="response-message">{message}</div>
+
+      {/* Solve Group */}
+      <div className="function-group">
+        <div className="function-group-title">Solve</div>
+        <button className={btnClass} onClick={solveSingleCell}>
+          Solve Cell
+        </button>
+        <button className={btnClass} onClick={solvePuzzle}>
+          Solve
+        </button>
+        <button className={btnClass} onClick={solvePartial}>
+          Solve Partially
+        </button>
+      </div>
+
+      {/* Help Group */}
+      <div className="function-group">
+        <div className="function-group-title">Help</div>
+        <button className={btnClass} onClick={checkPuzzle}>
+          Check
+        </button>
+        <button className={btnClass} onClick={rateDifficultyAction}>
+          Rate Difficulty
+        </button>
+        <button className={btnClass} onClick={() => getHint()}>
+          Hint
+        </button>
+      </div>
+
+      {/* Candidates Group */}
+      <div className="function-group">
+        <div className="function-group-title">Candidates</div>
+        <button className={btnClass} onClick={genCands}>
+          Generate
+        </button>
+        <button className={btnClass} onClick={removeCandidates}>
+          Remove
+        </button>
+        <div className="flex items-center gap-2 mt-1">
+          <Switch
+            checked={editCandidates}
+            onCheckedChange={toggleEditCandidates}
+            id="edit-candidates"
+          />
+          <label htmlFor="edit-candidates" className="text-xs">
+            Edit Candidates
+          </label>
+        </div>
+      </div>
+
+      {/* Puzzle Group */}
+      <div className="function-group">
+        <div className="function-group-title">Puzzle</div>
+        <button className={btnClass} onClick={() => setShowLoadDialog(true)}>
+          Load
+        </button>
+        <button className={btnClass} onClick={() => setShowSaveDialog(true)}>
+          Save
+        </button>
+        <button className={btnClass} onClick={() => setShowSeedDialog(true)}>
+          Seed
+        </button>
+        <button className={btnClass} onClick={() => window.print()}>
+          Print
+        </button>
+        <button className={btnClass} onClick={clearGrid}>
+          Clear
+        </button>
+        <button className={btnClass} onClick={undo}>
+          Undo
+        </button>
+      </div>
+
+      {/* Preferences */}
+      <div className="function-group">
+        <button className={btnClass} onClick={() => setShowPreferences(true)}>
+          Preferences
+        </button>
+      </div>
+
+      {/* Sample Puzzles */}
+      <div className="function-group">
+        <div className="function-group-title">Sample Puzzles</div>
+        <SamplePuzzleButtons />
+      </div>
+    </div>
+  );
+}
+
+function SamplePuzzleButtons() {
+  const { loadPuzzle } = useSudokuStore();
+
+  const puzzles = {
+    Simple: [
+      { id: 's1', label: 'Simple 1' },
+      { id: 's2', label: 'Simple 2' },
+      { id: 's3', label: 'Simple 3' },
+    ],
+    Easy: [
+      { id: 'e1', label: 'Easy 1' },
+      { id: 'e2', label: 'Easy 2' },
+      { id: 'e3', label: 'Easy 3' },
+    ],
+    Medium: [
+      { id: 'm1', label: 'Medium 1' },
+      { id: 'm2', label: 'Medium 2' },
+      { id: 'm3', label: 'Medium 3' },
+    ],
+    Hard: [
+      { id: 'h1', label: 'Hard 1' },
+      { id: 'h2', label: 'Hard 2' },
+      { id: 'h3', label: 'Hard 3' },
+    ],
+  };
+
+  const puzzleStrings: Record<string, string> = {
+    s1: '530070000600195000098000060800060003400803001700020006060000280000419005000080079',
+    s2: '004300209005009001070060043006002087349000010050870600800500107000040090060503002',
+    s3: '209003040000090500308500000600017000000620000000093006000005903004020000060800107',
+    e1: '003020600900305001001806400008102900700000008006708200002609500800203009005010300',
+    e2: '200080300060001000000050407800000601000090000506000003907000005000100000020004600',
+    e3: '080004500600002000030700086000500000700080900000001000560002090000700001002500800',
+    m1: '200000080000309000000506040000000070508000030000000060205000000901000080000006002',
+    m2: '000000000007463800462891003906000207038040000509000406700209061204100030000000000',
+    m3: '060000120500003000000070000000500000300040006000007000000060000000400003021000050',
+    h1: '800000000003600000070090200050007000000045700000100030001000068008500010090000400',
+    h2: '000000000000003085001020000000507000004000100090000005000000800000703000020060000',
+    h3: '600120384008409500450830060831005720005000600270001490064080053003506020000294001',
+  };
+
+  return (
+    <div className="space-y-2">
+      {Object.entries(puzzles).map(([difficulty, items]) => (
+        <div key={difficulty}>
+          <div className="text-xs font-semibold text-gray-600 mb-1">{difficulty}</div>
+          <div className="flex flex-wrap gap-1">
+            {items.map(p => (
+              <button
+                key={p.id}
+                className="sample-button"
+                onClick={() => loadPuzzle(puzzleStrings[p.id])}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

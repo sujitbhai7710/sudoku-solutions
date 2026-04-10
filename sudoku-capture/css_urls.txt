@@ -1,0 +1,9 @@
+https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css
+https://use.fontawesome.com/releases/v5.6.3/css/all.css
+https://www.sudoku-solutions.com/src/common/styles/reset.css?version=1.1
+https://www.sudoku-solutions.com/src/common/styles/basic.css?version=1.1
+https://www.sudoku-solutions.com/3rdparty/tipsy/jquery.tipsy.css
+https://www.sudoku-solutions.com/src/common/styles/sudoku.desktop.grid.css?version=2.5
+https://www.sudoku-solutions.com/src/common/styles/sudoku.desktop.css?version=2.9
+https://www.sudoku-solutions.com/src/common/styles/compressed/sudoku.all.css?version=1.7
+https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.css
