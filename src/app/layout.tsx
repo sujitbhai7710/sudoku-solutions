@@ -14,24 +14,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Z.ai Code Scaffold - AI-Powered Development",
-  description: "Modern Next.js scaffold optimized for AI-powered development with Z.ai. Built with TypeScript, Tailwind CSS, and shadcn/ui.",
-  keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
-  authors: [{ name: "Z.ai Team" }],
+  title: "Sudoku Solutions - Free Online Sudoku Solver & Helper",
+  description: "Free online Sudoku solver and helper. Solve any Sudoku puzzle, get hints, check your solution, generate candidates, and more. Features step-by-step solving, difficulty rating, and print support.",
+  keywords: ["Sudoku", "Sudoku Solver", "Sudoku Helper", "Sudoku Puzzle", "Online Sudoku", "Free Sudoku", "Sudoku Solutions", "Puzzle Game"],
+  authors: [{ name: "Sudoku Solutions" }],
   icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
+    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>",
   },
   openGraph: {
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
-    url: "https://chat.z.ai",
-    siteName: "Z.ai",
+    title: "Sudoku Solutions - Free Online Sudoku Solver & Helper",
+    description: "Solve any Sudoku puzzle instantly with our free online solver. Get hints, check solutions, and learn solving techniques.",
     type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
   },
 };
 

@@ -36,7 +36,6 @@ yarn-error.log*
 # vercel
 .vercel
 
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
@@ -48,7 +47,31 @@ dev.log
 dev.out.log
 test
 prompt
-
 server.log
+
 # Skills directory
 /skills/
+
+# Pinchtab (tool, not part of the project)
+/pinchtab/
+
+# Sudoku capture (source files, not part of the project)
+/sudoku-capture/
+
+# Database files
+db/
+*.db
+*.db-journal
+
+# Prisma
+/prisma/
+
+# Download directory (generated artifacts)
+/download/
+
+# Caddyfile
+Caddyfile
+
+# IDE
+.vscode/
+.idea/
