@@ -2,8 +2,6 @@
 
 import React from 'react';
 import { useSudokuStore } from '@/lib/sudoku-store';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Switch } from '@/components/ui/switch';
 
 export default function FunctionPanel() {
@@ -27,8 +25,6 @@ export default function FunctionPanel() {
     setShowSeedDialog,
   } = useSudokuStore();
 
-  const btnClass = 'function-button';
-
   return (
     <div className="function-panel">
       {/* Message */}
@@ -37,80 +33,90 @@ export default function FunctionPanel() {
       {/* Solve Group */}
       <div className="function-group">
         <div className="function-group-title">Solve</div>
-        <button className={btnClass} onClick={solveSingleCell}>
-          Solve Cell
-        </button>
-        <button className={btnClass} onClick={solvePuzzle}>
-          Solve
-        </button>
-        <button className={btnClass} onClick={solvePartial}>
-          Solve Partially
-        </button>
+        <div className="function-buttons-grid">
+          <button className="function-button" onClick={solveSingleCell}>
+            Solve Cell
+          </button>
+          <button className="function-button" onClick={solvePuzzle}>
+            Solve
+          </button>
+          <button className="function-button full-width" onClick={solvePartial}>
+            Solve Partially
+          </button>
+        </div>
       </div>
 
       {/* Help Group */}
       <div className="function-group">
         <div className="function-group-title">Help</div>
-        <button className={btnClass} onClick={checkPuzzle}>
-          Check
-        </button>
-        <button className={btnClass} onClick={rateDifficultyAction}>
-          Rate Difficulty
-        </button>
-        <button className={btnClass} onClick={() => getHint()}>
-          Hint
-        </button>
+        <div className="function-buttons-grid">
+          <button className="function-button" onClick={checkPuzzle}>
+            Check
+          </button>
+          <button className="function-button" onClick={rateDifficultyAction}>
+            Rate Difficulty
+          </button>
+          <button className="function-button full-width" onClick={() => getHint()}>
+            Hint
+          </button>
+        </div>
       </div>
 
       {/* Candidates Group */}
       <div className="function-group">
         <div className="function-group-title">Candidates</div>
-        <button className={btnClass} onClick={genCands}>
-          Generate
-        </button>
-        <button className={btnClass} onClick={removeCandidates}>
-          Remove
-        </button>
-        <div className="flex items-center gap-2 mt-1">
-          <Switch
-            checked={editCandidates}
-            onCheckedChange={toggleEditCandidates}
-            id="edit-candidates"
-          />
-          <label htmlFor="edit-candidates" className="text-xs">
-            Edit Candidates
-          </label>
+        <div className="function-buttons-grid">
+          <button className="function-button" onClick={genCands}>
+            Generate
+          </button>
+          <button className="function-button" onClick={removeCandidates}>
+            Remove
+          </button>
+          <div className="full-width flex items-center gap-2 mt-1 px-1">
+            <Switch
+              checked={editCandidates}
+              onCheckedChange={toggleEditCandidates}
+              id="edit-candidates"
+            />
+            <label htmlFor="edit-candidates" className="text-xs font-medium text-gray-600 cursor-pointer">
+              Edit Candidates
+            </label>
+          </div>
         </div>
       </div>
 
       {/* Puzzle Group */}
       <div className="function-group">
         <div className="function-group-title">Puzzle</div>
-        <button className={btnClass} onClick={() => setShowLoadDialog(true)}>
-          Load
-        </button>
-        <button className={btnClass} onClick={() => setShowSaveDialog(true)}>
-          Save
-        </button>
-        <button className={btnClass} onClick={() => setShowSeedDialog(true)}>
-          Seed
-        </button>
-        <button className={btnClass} onClick={() => window.print()}>
-          Print
-        </button>
-        <button className={btnClass} onClick={clearGrid}>
-          Clear
-        </button>
-        <button className={btnClass} onClick={undo}>
-          Undo
-        </button>
+        <div className="function-buttons-grid">
+          <button className="function-button" onClick={() => setShowLoadDialog(true)}>
+            Load
+          </button>
+          <button className="function-button" onClick={() => setShowSaveDialog(true)}>
+            Save
+          </button>
+          <button className="function-button" onClick={() => setShowSeedDialog(true)}>
+            Seed
+          </button>
+          <button className="function-button" onClick={() => window.print()}>
+            Print
+          </button>
+          <button className="function-button" onClick={clearGrid}>
+            Clear
+          </button>
+          <button className="function-button" onClick={undo}>
+            Undo
+          </button>
+        </div>
       </div>
 
       {/* Preferences */}
       <div className="function-group">
-        <button className={btnClass} onClick={() => setShowPreferences(true)}>
-          Preferences
-        </button>
+        <div className="function-buttons-grid">
+          <button className="function-button full-width" onClick={() => setShowPreferences(true)}>
+            Preferences
+          </button>
+        </div>
       </div>
 
       {/* Sample Puzzles */}
@@ -164,20 +170,22 @@ function SamplePuzzleButtons() {
   };
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       {Object.entries(puzzles).map(([difficulty, items]) => (
         <div key={difficulty}>
-          <div className="text-xs font-semibold text-gray-600 mb-1">{difficulty}</div>
-          <div className="flex flex-wrap gap-1">
-            {items.map(p => (
-              <button
-                key={p.id}
-                className="sample-button"
-                onClick={() => loadPuzzle(puzzleStrings[p.id])}
-              >
-                {p.label}
-              </button>
-            ))}
+          <div className="text-xs font-semibold text-indigo-500 mb-1.5 tracking-wide">{difficulty}</div>
+          <div className="sample-puzzles-scroll">
+            <div className="sample-puzzles-row flex flex-wrap gap-1.5">
+              {items.map(p => (
+                <button
+                  key={p.id}
+                  className="sample-button"
+                  onClick={() => loadPuzzle(puzzleStrings[p.id])}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       ))}

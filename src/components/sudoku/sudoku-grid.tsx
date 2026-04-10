@@ -76,36 +76,60 @@ export default function SudokuGrid() {
 
     if (rating) {
       switch (rating.difficulty) {
-        case 'Simple': return '#90ee90';
-        case 'Easy': return '#ffff99';
-        case 'Medium': return '#ffb366';
-        case 'Hard': return '#ff6666';
+        case 'Simple': return 'linear-gradient(135deg, #bbf7d0, #86efac)';
+        case 'Easy': return 'linear-gradient(135deg, #fef08a, #fde047)';
+        case 'Medium': return 'linear-gradient(135deg, #fdba74, #fb923c)';
+        case 'Hard': return 'linear-gradient(135deg, #fca5a5, #f87171)';
       }
     }
 
     if (isHintCell(row, col) && cell.value === 0) {
-      return '#fff599';
+      return 'linear-gradient(135deg, #fef3c7, #fde68a)';
     }
     if (isHintCell(row, col) && cell.value !== 0 && !cell.isGiven) {
-      return '#90ee90';
+      return 'linear-gradient(135deg, #bbf7d0, #86efac)';
     }
     if (isUnitCell(row, col)) {
-      return '#d7d7d7';
+      return 'linear-gradient(135deg, #e0e7ff, #c7d2fe)';
     }
     if (isSelected(row, col)) {
-      return '#B3D4FC';
+      return 'linear-gradient(135deg, #e0e7ff, #c7d2fe)';
     }
     if (isSameRowCol(row, col) || isSameBox(row, col)) {
-      return '#e8f0fe';
+      return 'linear-gradient(135deg, #f5f3ff, #ede9fe)';
     }
     return '#ffffff';
   };
 
   const getTextColor = (row: number, col: number) => {
     const cell = grid[row][col];
-    if (cell.isGiven) return '#000000';
-    if (isHintCell(row, col) && cell.value !== 0) return '#186cb3';
-    return '#186cb3';
+    if (cell.isGiven) return '#1e1b4b';
+    if (isHintCell(row, col) && cell.value !== 0) return '#059669';
+    return '#4f46e5';
+  };
+
+  const getCellClass = (row: number, col: number) => {
+    const cell = grid[row][col];
+    const classes: string[] = [];
+
+    if (isSelected(row, col)) {
+      classes.push('cell-selected');
+    } else if (isSameRowCol(row, col) || isSameBox(row, col)) {
+      classes.push('cell-same-box');
+    }
+
+    if (isHintCell(row, col)) {
+      classes.push('cell-hint');
+    }
+
+    return classes.join(' ');
+  };
+
+  const getValueClass = (row: number, col: number) => {
+    const cell = grid[row][col];
+    if (cell.isGiven) return 'grid-cell-value given';
+    if (isHintCell(row, col) && cell.value !== 0) return 'grid-cell-value hint-value solved';
+    return 'grid-cell-value solved';
   };
 
   const getBorderLeft = (col: number) => (col % 3 === 0 ? 3 : 1);
@@ -123,7 +147,7 @@ export default function SudokuGrid() {
   return (
     <div ref={gridRef} tabIndex={0} className="outline-none">
       {/* Column labels */}
-      <div className="flex" style={{ marginLeft: '24px' }}>
+      <div className="flex" style={{ marginLeft: '26px' }}>
         {Array.from({ length: 9 }, (_, i) => (
           <div
             key={i}
@@ -146,25 +170,30 @@ export default function SudokuGrid() {
             const textColor = getTextColor(r, c);
             const bl = getBorderLeft(c);
             const bt = getBorderTop(r);
+            const cellClass = getCellClass(r, c);
+            const valueClass = getValueClass(r, c);
+            const isBorderRight = c === 8 ? 3 : 0;
+            const isBorderBottom = r === 8 ? 3 : 0;
 
             return (
               <div
                 key={c}
-                className="border cursor-pointer"
+                className={`border cursor-pointer ${cellClass}`}
                 style={{
                   borderLeftWidth: `${bl}px`,
                   borderTopWidth: `${bt}px`,
-                  borderRightWidth: c === 8 ? '3px' : '0px',
-                  borderBottomWidth: r === 8 ? '3px' : '0px',
-                  borderColor: '#194972',
+                  borderRightWidth: `${isBorderRight}px`,
+                  borderBottomWidth: `${isBorderBottom}px`,
+                  borderColor: '#818cf8',
                   background: bg,
+                  transition: 'background 0.15s ease, box-shadow 0.15s ease',
                 }}
                 onClick={() => setSelectedCell(r, c)}
               >
                 <div className="grid-cell-container">
                   {cell.value !== 0 ? (
                     <div
-                      className="grid-cell-value"
+                      className={valueClass}
                       style={{ color: textColor }}
                     >
                       {cell.value}
